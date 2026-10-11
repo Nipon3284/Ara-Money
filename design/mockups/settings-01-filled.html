@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pengaturan — Berisi · Ara Money Wireframe</title>
+<link rel="stylesheet" href="../design-systems/ara-money/tokens/colors_and_type.css">
+<link rel="stylesheet" href="_shared.css">
+</head>
+<body>
+
+<header class="page-head">
+  <div class="crumb">Ara Money · Mockup · Pengaturan</div>
+  <h1>Pengaturan — Berisi (kondisi utama)</h1>
+  <div class="meta">
+    <span class="tag tag--ok">Didukung aplikasi</span>
+    <span class="tag tag--info">Data ilustrasi</span>
+  </div>
+  <div class="toolbar">
+    <button data-toggle-theme="light" aria-pressed="true">Light</button>
+    <button data-toggle-theme="dark" aria-pressed="false">Dark</button>
+    <button data-toggle-fontscale="100" aria-pressed="true">Font 100%</button>
+    <button data-toggle-fontscale="200" aria-pressed="false">Font 200%</button>
+    <button data-toggle-width="320" aria-pressed="true">320dp</button>
+    <button data-toggle-width="411" aria-pressed="false">411dp</button>
+  </div>
+  <p class="notes">
+    Satu pola baris untuk semua menu: ikon lingkaran 40dp + judul <code>bodyMedium</code> +
+    subtitle <code>bodySmall</code> + <b>satu</b> ikon penutup (chevron = navigasi,
+    ikon edit = dialog). Tinggi baris 56dp. Salinan dari
+    <code>SettingsScreen.kt:146-225</code>.
+  </p>
+</header>
+
+<section class="frames">
+  <div class="frame-wrap">
+    <div class="frame-label" data-suffix="Pengaturan Berisi">320dp · Pengaturan Berisi</div>
+    <div class="frame" data-width="320" data-theme="light" data-fontscale="100" aria-label="Pengaturan berisi lebar 320dp">
+      <div class="app">
+        <div class="screen-header">
+          <div class="grow"><div class="t-overline">Personalisasi &amp; cadangan</div><div class="t-screen-title">Pengaturan</div></div>
+        </div>
+        <div class="scroll">
+          <section class="card">
+            <div style="display:flex;gap:var(--space-sm);align-items:center">
+              <span class="avatar" style="width:64px;height:64px;font-size:22px" aria-hidden="true">N</span>
+              <span class="row__body"><span class="t-row-title">Nabila</span><span class="t-caption row__sub">Pengguna lokal • 100% offline</span></span>
+            </div>
+            <button class="btn btn--outline btn--block" type="button" style="color:var(--text-strong)">Ubah profil</button>
+          </section>
+
+          <section class="card card--thin">
+            <div class="t-section">Keuangan</div>
+            <button class="row row--plain" type="button" style="width:100%;text-align:left">
+              <span class="row__icon" aria-hidden="true">Rp</span>
+              <span class="row__body"><span class="t-label">Target jajan harian</span><span class="t-caption row__sub money">Rp30.000 / hari</span></span>
+              <span class="row__trail" aria-hidden="true" style="color:var(--text-muted)">✎</span>
+            </button>
+            <button class="row row--plain" type="button" style="width:100%;text-align:left">
+              <span class="row__icon" aria-hidden="true">Cal</span>
+              <span class="row__body"><span class="t-label">Tanggal kiriman berikutnya</span><span class="t-caption row__sub">25 Okt 2026</span></span>
+              <span class="row__trail" aria-hidden="true" style="color:var(--text-muted)">✎</span>
+            </button>
+            <button class="row row--plain" type="button" style="width:100%;text-align:left">
+              <span class="row__icon" aria-hidden="true">Cat</span>
+              <span class="row__body"><span class="t-label">Kelola kategori</span><span class="t-caption row__sub">12 kategori aktif</span></span>
+              <span class="row__trail" aria-hidden="true" style="color:var(--text-muted)">›</span>
+            </button>
+          </section>
+
+          <section class="card card--thin">
+            <div class="t-section">Tema tampilan</div>
+            <div class="segmented" role="radiogroup" aria-label="Pilih tema">
+              <span class="seg__item" role="radio" aria-checked="false"><span class="seg__label">Ikuti sistem</span></span>
+              <span class="seg__item" role="radio" aria-checked="true"><span class="seg__label">Terang</span></span>
+              <span class="seg__item" role="radio" aria-checked="false"><span class="seg__label">Gelap</span></span>
+            </div>
+          </section>
+
+          <section class="card card--thin">
+            <div class="t-section">Cadangan data (100% offline)</div>
+            <div class="t-body-sm" style="color:var(--text-muted)">Data tersimpan hanya di perangkat ini. Cadangkan secara berkala ke berkas JSON agar tidak hilang saat ganti HP.</div>
+            <div class="btn-row">
+              <button class="btn btn--primary" type="button">Cadangkan</button>
+              <button class="btn btn--outline" type="button" style="color:var(--text-strong)">Pulihkan</button>
+            </div>
+          </section>
+
+          <section class="card card--thin" style="align-items:center;text-align:center">
+            <span style="width:56px;height:56px;border-radius:var(--radius-button);background:var(--accent-container);display:flex;align-items:center;justify-content:center" aria-hidden="true">A</span>
+            <span class="t-label">Ara Money</span>
+            <span class="t-caption" style="color:var(--text-muted)">Versi 1.0.0 • 100% offline &amp; menjaga privasi</span>
+            <span class="t-caption" style="color:var(--accent)">Dibuat oleh hansara untuk seluruh mahasiswi Indonesia</span>
+          </section>
+          <div class="watermark" aria-hidden="true">✨ hansara 🌸</div>
+          <div class="footer-space"></div>
+        </div>
+        <nav class="bottombar" aria-label="Navigasi bawah">
+          <span class="bottombar__item"><span class="dot"></span>Beranda</span>
+          <span class="bottombar__item"><span class="dot"></span>Laporan</span>
+          <span class="bottombar__item"><span class="dot"></span>Utang</span>
+          <span class="bottombar__item" aria-current="page"><span class="dot"></span>Pengaturan</span>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <div class="frame-wrap">
+    <div class="frame-label" data-suffix="Pengaturan Berisi">411dp · Pengaturan Berisi</div>
+    <div class="frame" data-width="411" data-theme="dark" data-fontscale="100" aria-label="Pengaturan berisi mode gelap lebar 411dp">
+      <div class="app">
+        <div class="screen-header">
+          <div class="grow"><div class="t-overline">Personalisasi &amp; cadangan</div><div class="t-screen-title">Pengaturan</div></div>
+        </div>
+        <div class="scroll">
+          <section class="card">
+            <div style="display:flex;gap:var(--space-sm);align-items:center">
+              <span class="avatar" style="width:64px;height:64px;font-size:22px" aria-hidden="true">N</span>
+              <span class="row__body"><span class="t-row-title">Nabila</span><span class="t-caption row__sub">Pengguna lokal • 100% offline</span></span>
+            </div>
+            <button class="btn btn--outline btn--block" type="button" style="color:var(--text-strong)">Ubah profil</button>
+          </section>
+
+          <section class="card card--thin">
+            <div class="t-section">Keuangan</div>
+            <button class="row row--plain" type="button" style="width:100%;text-align:left">
+              <span class="row__icon" aria-hidden="true">Rp</span>
+              <span class="row__body"><span class="t-label">Target jajan harian</span><span class="t-caption row__sub money">Rp30.000 / hari</span></span>
+              <span class="row__trail" aria-hidden="true" style="color:var(--text-muted)">✎</span>
+            </button>
+            <button class="row row--plain" type="button" style="width:100%;text-align:left">
+              <span class="row__icon" aria-hidden="true">Cal</span>
+              <span class="row__body"><span class="t-label">Tanggal kiriman berikutnya</span><span class="t-caption row__sub">25 Okt 2026</span></span>
+              <span class="row__trail" aria-hidden="true" style="color:var(--text-muted)">✎</span>
+            </button>
+            <button class="row row--plain" type="button" style="width:100%;text-align:left">
+              <span class="row__icon" aria-hidden="true">Cat</span>
+              <span class="row__body"><span class="t-label">Kelola kategori</span><span class="t-caption row__sub">12 kategori aktif</span></span>
+              <span class="row__trail" aria-hidden="true" style="color:var(--text-muted)">›</span>
+            </button>
+          </section>
+
+          <section class="card card--thin">
+            <div class="t-section">Tema tampilan</div>
+            <div class="segmented" role="radiogroup" aria-label="Pilih tema">
+              <span class="seg__item" role="radio" aria-checked="false"><span class="seg__label">Ikuti sistem</span></span>
+              <span class="seg__item" role="radio" aria-checked="false"><span class="seg__label">Terang</span></span>
+              <span class="seg__item" role="radio" aria-checked="true"><span class="seg__label">Gelap</span></span>
+            </div>
+          </section>
+
+          <section class="card card--thin">
+            <div class="t-section">Cadangan data (100% offline)</div>
+            <div class="t-body-sm" style="color:var(--text-muted)">Data tersimpan hanya di perangkat ini. Cadangkan secara berkala ke berkas JSON agar tidak hilang saat ganti HP.</div>
+            <div class="btn-row">
+              <button class="btn btn--primary" type="button">Cadangkan</button>
+              <button class="btn btn--outline" type="button" style="color:var(--text-strong)">Pulihkan</button>
+            </div>
+          </section>
+
+          <section class="card card--thin" style="align-items:center;text-align:center">
+            <span style="width:56px;height:56px;border-radius:var(--radius-button);background:var(--accent-container);display:flex;align-items:center;justify-content:center" aria-hidden="true">A</span>
+            <span class="t-label">Ara Money</span>
+            <span class="t-caption" style="color:var(--text-muted)">Versi 1.0.0 • 100% offline &amp; menjaga privasi</span>
+            <span class="t-caption" style="color:var(--accent)">Dibuat oleh hansara untuk seluruh mahasiswi Indonesia</span>
+          </section>
+          <div class="watermark" aria-hidden="true">✨ hansara 🌸</div>
+          <div class="footer-space"></div>
+        </div>
+        <nav class="bottombar" aria-label="Navigasi bawah">
+          <span class="bottombar__item"><span class="dot"></span>Beranda</span>
+          <span class="bottombar__item"><span class="dot"></span>Laporan</span>
+          <span class="bottombar__item"><span class="dot"></span>Utang</span>
+          <span class="bottombar__item" aria-current="page"><span class="dot"></span>Pengaturan</span>
+        </nav>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="legend">
+  <b>Catatan:</b> "12 kategori aktif" &amp; tanggal adalah ilustrasi (aslinya
+  <code>categories.size</code> dan preferensi). Cadangan/pemulihan memakai SAF
+  (<code>CreateDocument</code>/<code>OpenDocument</code>) tanpa izin storage — perilaku dipertahankan.
+</footer>
+
+<script src="_shared.js"></script>
+</body>
+</html>

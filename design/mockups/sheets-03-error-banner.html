@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sheet — Banner Validasi · Ara Money Wireframe</title>
+<link rel="stylesheet" href="../design-systems/ara-money/tokens/colors_and_type.css">
+<link rel="stylesheet" href="_shared.css">
+</head>
+<body>
+
+<header class="page-head">
+  <div class="crumb">Ara Money · Mockup · Sheet transaksi</div>
+  <h1>Sheet — Banner validasi &amp; keberhasilan</h1>
+  <div class="meta">
+    <span class="tag tag--ok">Banner validasi: didukung aplikasi</span>
+    <span class="tag tag--plan">Banner sukses: RENCANA</span>
+    <span class="tag tag--info">Data ilustrasi</span>
+  </div>
+  <div class="toolbar">
+    <button data-toggle-theme="light" aria-pressed="true">Light</button>
+    <button data-toggle-theme="dark" aria-pressed="false">Dark</button>
+    <button data-toggle-fontscale="100" aria-pressed="true">Font 100%</button>
+    <button data-toggle-fontscale="200" aria-pressed="false">Font 200%</button>
+    <button data-toggle-width="320" aria-pressed="true">320dp</button>
+    <button data-toggle-width="411" aria-pressed="false">411dp</button>
+  </div>
+  <p class="notes">
+    Kiri: banner error inline (<code>AraInlineBanner(isError = true)</code>) — <b>sudah
+    dipakai</b> saat nominal melebihi batas atau tidak valid. Tombol Simpan nonaktif
+    dan alasan tampil di bawahnya. Kanan: <b>RENCANA</b> banner sukses inline
+    (<code>AraSuccessBanner</code>); aplikasi saat ini hanya memakai snackbar.
+    Salinan berasal dari <code>AmountInput.validationMessage</code>.
+  </p>
+</header>
+
+<section class="frames">
+  <div class="frame-wrap">
+    <div class="frame-label" data-suffix="Banner Validasi">320dp · Banner Validasi</div>
+    <div class="frame" data-width="320" data-theme="light" data-fontscale="100" aria-label="Banner validasi lebar 320dp">
+      <div class="app">
+        <div class="screen-header">
+          <div class="grow"><div class="t-overline">Personalisasi</div><div class="t-screen-title">Pengaturan</div></div>
+        </div>
+        <div class="scroll" style="padding-bottom:var(--space-xs)">
+          <div class="row"><span class="row__icon" aria-hidden="true">Rp</span><span class="row__body"><span class="t-label">Target jajan harian</span><span class="t-caption row__sub money">Rp30.000 / hari</span></span></div>
+        </div>
+
+        <div class="scrim">
+          <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="err-t">
+            <div class="card__head">
+              <div style="min-width:0"><div class="t-row-title" id="err-t">Catat Transaksi</div><div class="t-caption" style="color:var(--text-muted)">Pengeluaran hari ini</div></div>
+              <button class="icon-btn" type="button" aria-label="Tutup">✕</button>
+            </div>
+
+            <div class="banner banner--error">
+              <span aria-hidden="true">!</span>
+              <span class="t-body-sm">Maksimal Rp100.000.000 per catatan ya, Kak</span>
+            </div>
+
+            <div class="amount-display amount-display--error">
+              <span class="t-caption" style="color:var(--text-muted)">Nominal pengeluaran</span>
+              <span class="v money" style="color:var(--danger)">Rp100.000.000</span>
+              <span class="t-body-sm" style="color:var(--danger)">Nominal melebihi batas maksimal</span>
+            </div>
+
+            <div>
+              <div class="t-label" style="margin-bottom:var(--space-xs)">Kategori</div>
+              <div class="chips" role="radiogroup" aria-label="Pilih kategori">
+                <button class="chip" type="button" role="radio" aria-checked="true">Kopi &amp; Boba</button>
+              </div>
+            </div>
+
+            <button class="btn btn--primary btn--block" type="button" disabled aria-disabled="true">Simpan Transaksi</button>
+            <div class="t-caption" style="color:var(--text-muted);text-align:center">Maksimal Rp100.000.000 per catatan ya, Kak</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="frame-wrap">
+    <div class="frame-label" data-suffix="Banner Sukses (RENCANA)">411dp · Banner Sukses (RENCANA)</div>
+    <div class="frame" data-width="411" data-theme="light" data-fontscale="100" aria-label="Banner sukses rencana lebar 411dp">
+      <div class="app">
+        <div class="screen-header">
+          <div class="grow"><div class="t-overline">Personalisasi</div><div class="t-screen-title">Pengaturan</div></div>
+        </div>
+        <div class="scroll" style="padding-bottom:var(--space-xs)">
+          <div class="row"><span class="row__icon" aria-hidden="true">Rp</span><span class="row__body"><span class="t-label">Target jajan harian</span><span class="t-caption row__sub money">Rp30.000 / hari</span></span></div>
+        </div>
+
+        <div class="scrim">
+          <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="ok-t">
+            <div class="card__head">
+              <div style="min-width:0"><div class="t-row-title" id="ok-t">Catat Transaksi</div><div class="t-caption" style="color:var(--text-muted)">Pengeluaran hari ini</div></div>
+              <button class="icon-btn" type="button" aria-label="Tutup">✕</button>
+            </div>
+
+            <div class="banner banner--success">
+              <span aria-hidden="true">✓</span>
+              <span class="t-body-sm">Tersimpan! Catatan Rp22.000 sudah masuk riwayat hari ini.</span>
+            </div>
+
+            <div class="amount-display">
+              <span class="t-caption" style="color:var(--text-muted)">Nominal pengeluaran</span>
+              <span class="v money" style="color:var(--expense)">Rp22.000</span>
+            </div>
+
+            <div class="t-body-sm" style="color:var(--text-muted)">Snackbar "Tersimpan · Urungkan" tetap muncul setelah sheet ditutup (perilaku aplikasi saat ini).</div>
+
+            <button class="btn btn--primary btn--block" type="button">Tutup</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="legend">
+  <b>Batas jujur:</b> banner validasi adalah bagian aplikasi yang sudah ada; banner
+  sukses inline <b>belum ada</b> di kode dan hanya menjadi spesifikasi desain
+  (komponen <code>AraSuccessBanner</code>). Tidak ada klaim bahwa sukses sudah tertangani.
+</footer>
+
+<script src="_shared.js"></script>
+</body>
+</html>

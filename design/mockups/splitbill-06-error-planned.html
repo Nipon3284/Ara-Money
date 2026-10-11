@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Utang &amp; Piutang — Error (RENCANA) · Ara Money Wireframe</title>
+<link rel="stylesheet" href="../design-systems/ara-money/tokens/colors_and_type.css">
+<link rel="stylesheet" href="_shared.css">
+</head>
+<body>
+
+<header class="page-head">
+  <div class="crumb">Ara Money · Mockup · Utang &amp; Piutang</div>
+  <h1>Utang &amp; Piutang — Error layar</h1>
+  <div class="meta">
+    <span class="tag tag--plan">RENCANA · belum didukung aplikasi</span>
+    <span class="tag tag--info">Data ilustrasi</span>
+  </div>
+  <div class="toolbar">
+    <button data-toggle-theme="light" aria-pressed="true">Light</button>
+    <button data-toggle-theme="dark" aria-pressed="false">Dark</button>
+    <button data-toggle-fontscale="100" aria-pressed="true">Font 100%</button>
+    <button data-toggle-fontscale="200" aria-pressed="false">Font 200%</button>
+    <button data-toggle-width="320" aria-pressed="true">320dp</button>
+    <button data-toggle-width="411" aria-pressed="false">411dp</button>
+  </div>
+  <p class="notes">
+    <b>Bukan perilaku aplikasi saat ini.</b> Saat ini kegagalan simpan/hapus/lunas
+    tidak ditampilkan (snackbar "tersimpan" tetap muncul). Wireframe ini hanya acuan
+    visual agar penanganan error seragam; penyambungannya ke
+    <code>SplitBillViewModel</code> adalah pekerjaan terpisah (V3).
+  </p>
+</header>
+
+<section class="frames">
+  <div class="frame-wrap">
+    <div class="frame-label" data-suffix="Error (RENCANA)">320dp · Error (RENCANA)</div>
+    <div class="frame" data-width="320" data-theme="light" data-fontscale="100" aria-label="Wireframe error Utang rencana lebar 320dp">
+      <div class="app">
+        <div class="screen-header">
+          <div class="grow"><div class="t-overline">Buku catatan</div><div class="t-screen-title">Utang &amp; Piutang</div></div>
+        </div>
+        <div class="scroll">
+          <div class="segmented" role="tablist" aria-label="Arah catatan">
+            <span class="seg__item" role="tab" aria-selected="true"><span class="seg__label">Piutang</span></span>
+            <span class="seg__item" role="tab" aria-selected="false"><span class="seg__label">Utang</span></span>
+          </div>
+          <section class="empty" role="region" aria-label="Gagal memuat catatan">
+            <span class="empty__art" aria-hidden="true" style="background:var(--danger-container);color:var(--on-danger-container)">!</span>
+            <div class="t-section">Gagal memuat catatan talangan</div>
+            <div class="t-body-sm" style="color:var(--text-muted)">Catatan utang &amp; piutang tidak bisa dibaca. Coba lagi ya, Kak.</div>
+            <button class="btn btn--primary" type="button">Coba lagi</button>
+          </section>
+          <div class="footer-space"></div>
+        </div>
+        <div class="fab-slot"><button class="fab" type="button" aria-label="Tambah catatan utang atau piutang">+</button></div>
+        <nav class="bottombar" aria-label="Navigasi bawah">
+          <span class="bottombar__item"><span class="dot"></span>Beranda</span>
+          <span class="bottombar__item"><span class="dot"></span>Laporan</span>
+          <span class="bottombar__item" aria-current="page"><span class="dot"></span>Utang</span>
+          <span class="bottombar__item"><span class="dot"></span>Pengaturan</span>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <div class="frame-wrap">
+    <div class="frame-label" data-suffix="Error (RENCANA)">411dp · Error (RENCANA)</div>
+    <div class="frame" data-width="411" data-theme="dark" data-fontscale="100" aria-label="Wireframe error Utang rencana mode gelap lebar 411dp">
+      <div class="app">
+        <div class="screen-header">
+          <div class="grow"><div class="t-overline">Buku catatan</div><div class="t-screen-title">Utang &amp; Piutang</div></div>
+        </div>
+        <div class="scroll">
+          <div class="segmented" role="tablist" aria-label="Arah catatan">
+            <span class="seg__item" role="tab" aria-selected="true"><span class="seg__label">Piutang</span></span>
+            <span class="seg__item" role="tab" aria-selected="false"><span class="seg__label">Utang</span></span>
+          </div>
+          <section class="empty" role="region" aria-label="Gagal memuat catatan">
+            <span class="empty__art" aria-hidden="true" style="background:var(--danger-container);color:var(--on-danger-container)">!</span>
+            <div class="t-section">Gagal memuat catatan talangan</div>
+            <div class="t-body-sm" style="color:var(--text-muted)">Catatan utang &amp; piutang tidak bisa dibaca. Coba lagi ya, Kak.</div>
+            <button class="btn btn--primary" type="button">Coba lagi</button>
+          </section>
+          <div class="footer-space"></div>
+        </div>
+        <div class="fab-slot"><button class="fab" type="button" aria-label="Tambah catatan utang atau piutang">+</button></div>
+        <nav class="bottombar" aria-label="Navigasi bawah">
+          <span class="bottombar__item"><span class="dot"></span>Beranda</span>
+          <span class="bottombar__item"><span class="dot"></span>Laporan</span>
+          <span class="bottombar__item" aria-current="page"><span class="dot"></span>Utang</span>
+          <span class="bottombar__item"><span class="dot"></span>Pengaturan</span>
+        </nav>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="legend">
+  <b>Batas jelas:</b> wireframe ini <b>tidak</b> membuktikan penanganan error sudah ada.
+  Snackbar "tersimpan" yang bersifat optimistis tetap masalah terbuka sampai V3 dikerjakan.
+</footer>
+
+<script src="_shared.js"></script>
+</body>
+</html>

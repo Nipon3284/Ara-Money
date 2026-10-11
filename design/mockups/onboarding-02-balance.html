@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Onboarding — Saldo Saat Ini · Ara Money Wireframe</title>
+<link rel="stylesheet" href="../design-systems/ara-money/tokens/colors_and_type.css">
+<link rel="stylesheet" href="_shared.css">
+</head>
+<body>
+
+<header class="page-head">
+  <div class="crumb">Ara Money · Mockup · Onboarding</div>
+  <h1>Onboarding — Langkah 2 dari 4: Saldo Saat Ini</h1>
+  <div class="meta">
+    <span class="tag tag--ok">Didukung aplikasi</span>
+    <span class="tag tag--info">Data ilustrasi</span>
+  </div>
+  <div class="toolbar">
+    <button data-toggle-theme="light" aria-pressed="true">Light</button>
+    <button data-toggle-theme="dark" aria-pressed="false">Dark</button>
+    <button data-toggle-fontscale="100" aria-pressed="true">Font 100%</button>
+    <button data-toggle-fontscale="200" aria-pressed="false">Font 200%</button>
+    <button data-toggle-width="320" aria-pressed="true">320dp</button>
+    <button data-toggle-width="411" aria-pressed="false">411dp</button>
+  </div>
+  <p class="notes">
+    Sumber: <code>OnboardingScreen.kt</code> langkah 2 (StepInitialBalance). Ornamen kunci:
+    <b>FloralDecoration 110dp</b> lavender (<code>SecondaryLavender</code>) @0.45 di belakang ikon Savings 44dp
+    warna berry — salah satu dari empat pemakaian bunga sakura di aplikasi.
+  </p>
+</header>
+
+<section class="frames">
+  <div class="frame-wrap">
+    <div class="frame-label" data-suffix="Onboarding Saldo">320dp · Onboarding Saldo</div>
+    <div class="frame" data-width="320" data-theme="light" data-fontscale="100" aria-label="Onboarding langkah saldo lebar 320dp">
+      <div class="app">
+        <div class="onboard-top">
+          <span class="icon-btn" aria-hidden="true">‹</span>
+          <span class="onboard-dots" role="img" aria-label="Langkah 2 dari 4">
+            <span class="onboard-dot"></span>
+            <span class="onboard-dot onboard-dot--on"></span>
+            <span class="onboard-dot"></span>
+            <span class="onboard-dot"></span>
+          </span>
+          <span class="icon-btn" aria-hidden="true"></span>
+        </div>
+
+        <div class="scroll">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:var(--space-md)">
+            <div style="position:relative;width:110px;height:110px;display:flex;align-items:center;justify-content:center">
+              <span class="floral floral--onboard" style="position:absolute;inset:0" aria-hidden="true"></span>
+              <span class="onboard-icon" aria-hidden="true">Rp</span>
+            </div>
+            <div class="t-section u-center">Berapa uang sakumu saat ini?</div>
+            <div class="t-body-sm u-center" style="color:var(--text-muted)">Masukkan total saldo di rekening dan dompetmu hari ini. Boleh Rp0 kalau belum ada.</div>
+          </div>
+
+          <div class="field">
+            <span class="field__label">Saldo saat ini</span>
+            <span class="field__box"><span class="t-label" style="color:var(--text-muted)">Rp</span><span class="t-body" style="color:var(--text-muted)">500.000</span></span>
+          </div>
+
+          <div class="footer-space"></div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:var(--space-xs);padding:0 var(--space-screen) var(--space-sm)">
+          <button class="btn btn--primary btn--block" type="button">Lanjut</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="frame-wrap">
+    <div class="frame-label" data-suffix="Onboarding Saldo">411dp · Onboarding Saldo</div>
+    <div class="frame" data-width="411" data-theme="light" data-fontscale="100" aria-label="Onboarding langkah saldo lebar 411dp">
+      <div class="app">
+        <div class="onboard-top">
+          <span class="icon-btn" aria-hidden="true">‹</span>
+          <span class="onboard-dots" role="img" aria-label="Langkah 2 dari 4">
+            <span class="onboard-dot"></span>
+            <span class="onboard-dot onboard-dot--on"></span>
+            <span class="onboard-dot"></span>
+            <span class="onboard-dot"></span>
+          </span>
+          <span class="icon-btn" aria-hidden="true"></span>
+        </div>
+
+        <div class="scroll">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:var(--space-md)">
+            <div style="position:relative;width:110px;height:110px;display:flex;align-items:center;justify-content:center">
+              <span class="floral floral--onboard" style="position:absolute;inset:0" aria-hidden="true"></span>
+              <span class="onboard-icon" aria-hidden="true">Rp</span>
+            </div>
+            <div class="t-section u-center">Berapa uang sakumu saat ini?</div>
+            <div class="t-body-sm u-center" style="color:var(--text-muted)">Masukkan total saldo di rekening dan dompetmu hari ini. Boleh Rp0 kalau belum ada.</div>
+          </div>
+
+          <div class="field">
+            <span class="field__label">Saldo saat ini</span>
+            <span class="field__box"><span class="t-label" style="color:var(--text-muted)">Rp</span><span class="t-body" style="color:var(--text-muted)">500.000</span></span>
+          </div>
+
+          <div class="footer-space"></div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:var(--space-xs);padding:0 var(--space-screen) var(--space-sm)">
+          <button class="btn btn--primary btn--block" type="button">Lanjut</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="legend">
+  <b>Catatan:</b> bunga 110dp lavender adalah reproduksi <code>FloralDecoration</code> (5 kelopak +
+  benang sari) sesuai <code>OnboardingScreen.kt:313</code>. Ikon "Rp" adalah <b>placeholder</b> — aslinya
+  Material Symbols <code>Savings</code> 44dp warna berry. Format ribuan mengikuti
+  <code>RupiahVisualTransformation</code> yang sama dengan form transaksi.
+</footer>
+
+<script src="_shared.js"></script>
+</body>
+</html>

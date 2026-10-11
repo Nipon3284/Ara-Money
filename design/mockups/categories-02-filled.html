@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kelola Kategori — Berisi · Ara Money Wireframe</title>
+<link rel="stylesheet" href="../design-systems/ara-money/tokens/colors_and_type.css">
+<link rel="stylesheet" href="_shared.css">
+</head>
+<body>
+
+<header class="page-head">
+  <div class="crumb">Ara Money · Mockup · Kelola Kategori</div>
+  <h1>Kelola Kategori — Berisi</h1>
+  <div class="meta">
+    <span class="tag tag--ok">Didukung aplikasi</span>
+    <span class="tag tag--plan">Radius &amp; badge: perbaikan V1</span>
+    <span class="tag tag--info">Data ilustrasi</span>
+  </div>
+  <div class="toolbar">
+    <button data-toggle-theme="light" aria-pressed="true">Light</button>
+    <button data-toggle-theme="dark" aria-pressed="false">Dark</button>
+    <button data-toggle-fontscale="100" aria-pressed="true">Font 100%</button>
+    <button data-toggle-fontscale="200" aria-pressed="false">Font 200%</button>
+    <button data-toggle-width="320" aria-pressed="true">320dp</button>
+    <button data-toggle-width="411" aria-pressed="false">411dp</button>
+  </div>
+  <p class="notes">
+    Kartu kategori: ikon lingkaran 42dp + nama + chip jenis (Pengeluaran/Pemasukan) +
+    chip "Bawaan"/"Kategori sistem". Tombol ubah &amp; hapus 48dp. Kategori sistem
+    (Hutang/Piutang) tidak dapat diubah/dihapus — <b>perilaku ini dipertahankan</b>.
+  </p>
+</header>
+
+<section class="frames">
+  <div class="frame-wrap">
+    <div class="frame-label" data-suffix="Kategori Berisi">320dp · Kategori Berisi</div>
+    <div class="frame" data-width="320" data-theme="light" data-fontscale="100" aria-label="Kelola kategori berisi lebar 320dp">
+      <div class="app">
+        <div class="screen-header">
+          <button class="icon-btn" type="button" aria-label="Kembali">←</button>
+          <div class="grow"><div class="t-overline">Pengaturan</div><div class="t-screen-title">Kategori</div></div>
+          <button class="icon-btn" type="button" aria-label="Tambah kategori">+</button>
+        </div>
+        <div class="scroll">
+          <div class="segmented" role="tablist" aria-label="Filter kategori">
+            <span class="seg__item" role="tab" aria-selected="true"><span class="seg__label">Semua</span><span class="seg__count">12</span></span>
+            <span class="seg__item" role="tab" aria-selected="false"><span class="seg__label">Pengeluaran</span><span class="seg__count">10</span></span>
+            <span class="seg__item" role="tab" aria-selected="false"><span class="seg__label">Pemasukan</span><span class="seg__count">2</span></span>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:var(--space-sm)">
+            <div class="row">
+              <span class="row__icon" aria-hidden="true">Sk</span>
+              <span class="row__body">
+                <span class="t-row-title clip-1">Skincare &amp; Make-up</span>
+                <span class="badge-pair"><span class="badge badge--neutral">Pengeluaran</span><span class="badge badge--accent">Bawaan</span></span>
+              </span>
+              <span class="row__trail"><span class="icon-btn" aria-label="Ubah kategori Skincare &amp; Make-up">✎</span><span class="icon-btn" aria-label="Hapus kategori Skincare &amp; Make-up">🗑</span></span>
+            </div>
+
+            <div class="row">
+              <span class="row__icon" aria-hidden="true">Bb</span>
+              <span class="row__body">
+                <span class="t-row-title clip-1">Kopi &amp; Boba</span>
+                <span class="badge-pair"><span class="badge badge--neutral">Pengeluaran</span><span class="badge badge--accent">Bawaan</span></span>
+              </span>
+              <span class="row__trail"><span class="icon-btn" aria-label="Ubah kategori Kopi &amp; Boba">✎</span><span class="icon-btn" aria-label="Hapus kategori Kopi &amp; Boba">🗑</span></span>
+            </div>
+
+            <div class="row">
+              <span class="row__icon" aria-hidden="true">La</span>
+              <span class="row__body">
+                <span class="t-row-title clip-1">Laundry</span>
+                <span class="badge-pair"><span class="badge badge--neutral">Pengeluaran</span></span>
+              </span>
+              <span class="row__trail"><span class="icon-btn" aria-label="Ubah kategori Laundry">✎</span><span class="icon-btn" aria-label="Hapus kategori Laundry">🗑</span></span>
+            </div>
+
+            <div class="row">
+              <span class="row__icon" aria-hidden="true">Hu</span>
+              <span class="row__body">
+                <span class="t-row-title clip-1">Hutang</span>
+                <span class="badge-pair"><span class="badge badge--neutral">Pengeluaran</span><span class="badge badge--safe">Kategori sistem</span></span>
+              </span>
+              <span class="row__trail" style="color:var(--text-muted)">🔒</span>
+            </div>
+
+            <div class="row">
+              <span class="row__icon" aria-hidden="true">Pi</span>
+              <span class="row__body">
+                <span class="t-row-title clip-1">Piutang</span>
+                <span class="badge-pair"><span class="badge badge--neutral">Pemasukan</span><span class="badge badge--safe">Kategori sistem</span></span>
+              </span>
+              <span class="row__trail" style="color:var(--text-muted)">🔒</span>
+            </div>
+          </div>
+          <div class="footer-space"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="frame-wrap">
+    <div class="frame-label" data-suffix="Kategori Berisi">411dp · Kategori Berisi</div>
+    <div class="frame" data-width="411" data-theme="light" data-fontscale="100" aria-label="Kelola kategori berisi lebar 411dp">
+      <div class="app">
+        <div class="screen-header">
+          <button class="icon-btn" type="button" aria-label="Kembali">←</button>
+          <div class="grow"><div class="t-overline">Pengaturan</div><div class="t-screen-title">Kategori</div></div>
+          <button class="icon-btn" type="button" aria-label="Tambah kategori">+</button>
+        </div>
+        <div class="scroll">
+          <div class="segmented" role="tablist" aria-label="Filter kategori">
+            <span class="seg__item" role="tab" aria-selected="true"><span class="seg__label">Semua</span><span class="seg__count">12</span></span>
+            <span class="seg__item" role="tab" aria-selected="false"><span class="seg__label">Pengeluaran</span><span class="seg__count">10</span></span>
+            <span class="seg__item" role="tab" aria-selected="false"><span class="seg__label">Pemasukan</span><span class="seg__count">2</span></span>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:var(--space-sm)">
+            <div class="row">
+              <span class="row__icon" aria-hidden="true">Sk</span>
+              <span class="row__body">
+                <span class="t-row-title clip-1">Skincare &amp; Make-up</span>
+                <span class="badge-pair"><span class="badge badge--neutral">Pengeluaran</span><span class="badge badge--accent">Bawaan</span></span>
+              </span>
+              <span class="row__trail"><span class="icon-btn" aria-label="Ubah kategori Skincare &amp; Make-up">✎</span><span class="icon-btn" aria-label="Hapus kategori Skincare &amp; Make-up">🗑</span></span>
+            </div>
+            <div class="row">
+              <span class="row__icon" aria-hidden="true">Bb</span>
+              <span class="row__body">
+                <span class="t-row-title clip-1">Kopi &amp; Boba</span>
+                <span class="badge-pair"><span class="badge badge--neutral">Pengeluaran</span><span class="badge badge--accent">Bawaan</span></span>
+              </span>
+              <span class="row__trail"><span class="icon-btn" aria-label="Ubah kategori Kopi &amp; Boba">✎</span><span class="icon-btn" aria-label="Hapus kategori Kopi &amp; Boba">🗑</span></span>
+            </div>
+            <div class="row">
+              <span class="row__icon" aria-hidden="true">La</span>
+              <span class="row__body">
+                <span class="t-row-title clip-1">Laundry</span>
+                <span class="badge-pair"><span class="badge badge--neutral">Pengeluaran</span></span>
+              </span>
+              <span class="row__trail"><span class="icon-btn" aria-label="Ubah kategori Laundry">✎</span><span class="icon-btn" aria-label="Hapus kategori Laundry">🗑</span></span>
+            </div>
+            <div class="row">
+              <span class="row__icon" aria-hidden="true">Hu</span>
+              <span class="row__body">
+                <span class="t-row-title clip-1">Hutang</span>
+                <span class="badge-pair"><span class="badge badge--neutral">Pengeluaran</span><span class="badge badge--safe">Kategori sistem</span></span>
+              </span>
+              <span class="row__trail" style="color:var(--text-muted)">🔒</span>
+            </div>
+            <div class="row">
+              <span class="row__icon" aria-hidden="true">Pi</span>
+              <span class="row__body">
+                <span class="t-row-title clip-1">Piutang</span>
+                <span class="badge-pair"><span class="badge badge--neutral">Pemasukan</span><span class="badge badge--safe">Kategori sistem</span></span>
+              </span>
+              <span class="row__trail" style="color:var(--text-muted)">🔒</span>
+            </div>
+          </div>
+          <div class="footer-space"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="legend">
+  <b>Perilaku yang dipertahankan:</b> minimal 1 kategori per jenis; menghapus kategori yang
+  dipakai transaksi akan mengalihkan transaksi ke kategori "Lainnya" (logika
+  <code>CategoryRepositoryImpl.deleteCategory</code>). Satu-satunya kategori terkunci adalah
+  Hutang/Piutang (<code>DebtCategoryConstants</code>).
+</footer>
+
+<script src="_shared.js"></script>
+</body>
+</html>

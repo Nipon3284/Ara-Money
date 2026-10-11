@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pengaturan — Dialog Profil, Target, Tanggal · Ara Money Wireframe</title>
+<link rel="stylesheet" href="../design-systems/ara-money/tokens/colors_and_type.css">
+<link rel="stylesheet" href="_shared.css">
+</head>
+<body>
+
+<header class="page-head">
+  <div class="crumb">Ara Money · Mockup · Pengaturan</div>
+  <h1>Pengaturan — Dialog ubah profil, target jajan, tanggal kiriman</h1>
+  <div class="meta">
+    <span class="tag tag--ok">Didukung aplikasi</span>
+    <span class="tag tag--plan">Dialog profil: perbaikan V1</span>
+    <span class="tag tag--info">Data ilustrasi</span>
+  </div>
+  <div class="toolbar">
+    <button data-toggle-theme="light" aria-pressed="true">Light</button>
+    <button data-toggle-theme="dark" aria-pressed="false">Dark</button>
+    <button data-toggle-fontscale="100" aria-pressed="true">Font 100%</button>
+    <button data-toggle-fontscale="200" aria-pressed="false">Font 200%</button>
+    <button data-toggle-width="320" aria-pressed="true">320dp</button>
+    <button data-toggle-width="411" aria-pressed="false">411dp</button>
+  </div>
+  <p class="notes">
+    Kiri: <b>EditProfileDialog</b> (foto galeri / 8 preset avatar + nama). Perbaikan V1
+    yang dicatat (tanpa mengubah logika): memakai <code>araTextFieldColors()</code>
+    seperti form lain, batas panjang nama 30 karakter sama seperti onboarding, dan
+    nama kosong <b>tidak diam-diam</b> kembali ke nama lama — perlu pesan yang jelas.
+    Kanan: <code>DailyTargetPicker</code> + <code>AllowanceDateDialog</code> (tombol 48dp).
+  </p>
+</header>
+
+<section class="frames">
+  <div class="frame-wrap">
+    <div class="frame-label" data-suffix="Dialog Profil">320dp · Dialog Profil</div>
+    <div class="frame" data-width="320" data-theme="light" data-fontscale="100" aria-label="Dialog ubah profil lebar 320dp">
+      <div class="app">
+        <div class="screen-header">
+          <div class="grow"><div class="t-overline">Personalisasi</div><div class="t-screen-title">Pengaturan</div></div>
+        </div>
+        <div class="scroll" style="padding-bottom:var(--space-xs)">
+          <section class="card">
+            <div style="display:flex;gap:var(--space-sm);align-items:center">
+              <span class="avatar" style="width:64px;height:64px" aria-hidden="true">N</span>
+              <span class="row__body"><span class="t-row-title">Nabila</span><span class="t-caption row__sub">Pengguna lokal • 100% offline</span></span>
+            </div>
+          </section>
+        </div>
+
+        <div class="scrim scrim--center">
+          <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="profil-t">
+            <div class="t-hero-title" id="profil-t" style="text-align:center">Ubah Profil</div>
+
+            <div style="display:flex;flex-direction:column;align-items:center;gap:var(--space-sm)">
+              <span class="avatar" style="width:88px;height:88px;font-size:30px" aria-hidden="true">N</span>
+              <div style="display:flex;gap:var(--space-xs);flex-wrap:wrap;justify-content:center">
+                <button class="btn btn--outline" type="button">Pilih dari Galeri</button>
+                <button class="btn btn--outline" type="button" style="color:var(--danger);border-color:var(--danger)">Hapus</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="field__label">Nama Panggilan</span>
+              <span class="field__box"><input type="text" value="Nabila" aria-label="Nama panggilan"></span>
+              <span class="field__hint">Maksimal 30 karakter</span>
+            </div>
+
+            <div class="t-label">Atau Pilih Karakter Avatar Lucu:</div>
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-xs)">
+              <span class="avatar" style="width:54px;height:54px;border-width:2px" role="radio" aria-checked="true" aria-label="Sakura Girl" tabindex="0">S</span>
+              <span class="avatar" style="width:54px;height:54px;background:var(--raw-secondary-lavender-light)" role="radio" aria-checked="false" aria-label="Hijab Chic" tabindex="0">H</span>
+              <span class="avatar" style="width:54px;height:54px;background:var(--safe-container);color:var(--on-safe-container)" role="radio" aria-checked="false" aria-label="Anabul Paw" tabindex="0">A</span>
+              <span class="avatar" style="width:54px;height:54px;background:var(--warning-container);color:var(--on-warning-container)" role="radio" aria-checked="false" aria-label="Mahasiswi Pintar" tabindex="0">M</span>
+            </div>
+
+            <div class="dialog__actions">
+              <button class="btn btn--primary" type="button">Simpan</button>
+              <button class="btn btn--ghost" type="button">Batal</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="frame-wrap">
+    <div class="frame-label" data-suffix="Dialog Target &amp; Tanggal">411dp · Dialog Target &amp; Tanggal</div>
+    <div class="frame" data-width="411" data-theme="light" data-fontscale="100" aria-label="Dialog target jajan dan tanggal kiriman lebar 411dp">
+      <div class="app">
+        <div class="screen-header">
+          <div class="grow"><div class="t-overline">Personalisasi</div><div class="t-screen-title">Pengaturan</div></div>
+        </div>
+        <div class="scroll" style="padding-bottom:var(--space-xs)">
+          <section class="card card--thin">
+            <div class="row row--plain"><span class="row__icon" aria-hidden="true">Rp</span><span class="row__body"><span class="t-label">Target jajan harian</span><span class="t-caption row__sub money">Rp30.000 / hari</span></span></div>
+            <div class="row row--plain"><span class="row__icon" aria-hidden="true">Cal</span><span class="row__body"><span class="t-label">Tanggal kiriman berikutnya</span><span class="t-caption row__sub">25 Okt 2026</span></span></div>
+          </section>
+        </div>
+
+        <div class="scrim scrim--center">
+          <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="target-t">
+            <span class="dialog__icon" aria-hidden="true">Rp</span>
+            <div class="t-hero-title" id="target-t" style="text-align:center">Target jajan harian</div>
+            <div class="t-body-sm" style="color:var(--text-muted);text-align:center">Batas jajan nyaman per hari. Dipakai untuk menghitung jatah hari ini dan berapa hari saldo Kakak bertahan.</div>
+
+            <div class="segmented" role="radiogroup" aria-label="Pilihan rekomendasi">
+              <span class="seg__item" role="radio" aria-checked="false"><span class="seg__label">Rp20.000</span></span>
+              <span class="seg__item" role="radio" aria-checked="true"><span class="seg__label">Rp30.000</span></span>
+              <span class="seg__item" role="radio" aria-checked="false"><span class="seg__label">Rp50.000</span></span>
+            </div>
+
+            <div class="field">
+              <span class="field__label">Atau nominal sendiri (per hari)</span>
+              <span class="field__box"><span style="color:var(--text-muted)">Rp</span><input type="text" value="35.000" aria-label="Nominal target harian sendiri"></span>
+            </div>
+
+            <div class="dialog__actions">
+              <button class="btn btn--primary" type="button">Simpan</button>
+              <button class="btn btn--ghost" type="button">Batal</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="legend">
+  <b>Alur yang dipertahankan:</b> preset 20rb/30rb/50rb; mengisi nominal kustom membatalkan
+  preset terpilih; pengaturan sama yang dipakai onboarding. Tombol "Simpan" menutup dialog
+  dan memicu pembaruan preferensi. <b>Catatan audit:</b> onboarding menyimpan
+  <code>monthlyAllowanceBudget = initialBalance</code> dan <code>savingsTargetAmount</code>
+  tidak pernah dibaca — isu data, bukan desain.
+</footer>
+
+<script src="_shared.js"></script>
+</body>
+</html>

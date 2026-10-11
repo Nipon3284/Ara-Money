@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Onboarding — Selamat Datang · Ara Money Wireframe</title>
+<link rel="stylesheet" href="../design-systems/ara-money/tokens/colors_and_type.css">
+<link rel="stylesheet" href="_shared.css">
+</head>
+<body>
+
+<header class="page-head">
+  <div class="crumb">Ara Money · Mockup · Onboarding</div>
+  <h1>Onboarding — Langkah 1 dari 4: Selamat Datang</h1>
+  <div class="meta">
+    <span class="tag tag--ok">Didukung aplikasi</span>
+    <span class="tag tag--info">Data ilustrasi</span>
+  </div>
+  <div class="toolbar">
+    <button data-toggle-theme="light" aria-pressed="true">Light</button>
+    <button data-toggle-theme="dark" aria-pressed="false">Dark</button>
+    <button data-toggle-fontscale="100" aria-pressed="true">Font 100%</button>
+    <button data-toggle-fontscale="200" aria-pressed="false">Font 200%</button>
+    <button data-toggle-width="320" aria-pressed="true">320dp</button>
+    <button data-toggle-width="411" aria-pressed="false">411dp</button>
+  </div>
+  <p class="notes">
+    Sumber: <code>OnboardingScreen.kt</code> langkah 1 (StepWelcome). Identitas sakura dipertahankan:
+    <b>SakuraBackground</b> (18 kelopak), <b>logo ilustrasi asli</b> 105dp radius 28dp + soft shadow 8dp,
+    indikator langkah pil <b>PrimarySakuraPink</b>, dan watermark "hansara" di bawah form.
+    Pager 4 langkah tidak bisa digeser bebas (<code>userScrollEnabled = false</code>) — navigasi lewat tombol.
+  </p>
+</header>
+
+<section class="frames">
+  <div class="frame-wrap">
+    <div class="frame-label" data-suffix="Onboarding Selamat Datang">320dp · Onboarding Selamat Datang</div>
+    <div class="frame" data-width="320" data-theme="light" data-fontscale="100" aria-label="Onboarding langkah selamat datang lebar 320dp">
+      <div class="app">
+        <div class="onboard-top">
+          <span class="icon-btn" aria-hidden="true"></span>
+          <span class="onboard-dots" role="img" aria-label="Langkah 1 dari 4">
+            <span class="onboard-dot onboard-dot--on"></span>
+            <span class="onboard-dot"></span>
+            <span class="onboard-dot"></span>
+            <span class="onboard-dot"></span>
+          </span>
+          <span class="icon-btn" aria-hidden="true"></span>
+        </div>
+
+        <div class="scroll">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:var(--space-md)">
+            <img class="onboard-logo" src="assets/app_logo.png" alt="">
+            <div class="t-section u-center">Selamat datang di Ara Money</div>
+            <div class="t-body-sm u-center" style="color:var(--text-muted)">Teman setia mahasiswi untuk atur jajan, menabung, dan bebas cemas di akhir bulan.</div>
+          </div>
+
+          <div class="field">
+            <span class="field__label">Nama panggilan</span>
+            <span class="field__box"><span class="t-body" style="color:var(--text-muted)">Mis. Ara</span></span>
+          </div>
+
+          <div class="watermark" aria-hidden="true">✨ hansara 🌸</div>
+          <div class="footer-space"></div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:var(--space-xs);padding:0 var(--space-screen) var(--space-sm)">
+          <button class="btn btn--primary btn--block" type="button">Lanjut</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="frame-wrap">
+    <div class="frame-label" data-suffix="Onboarding Selamat Datang">411dp · Onboarding Selamat Datang</div>
+    <div class="frame" data-width="411" data-theme="light" data-fontscale="100" aria-label="Onboarding langkah selamat datang lebar 411dp">
+      <div class="app">
+        <div class="onboard-top">
+          <span class="icon-btn" aria-hidden="true"></span>
+          <span class="onboard-dots" role="img" aria-label="Langkah 1 dari 4">
+            <span class="onboard-dot onboard-dot--on"></span>
+            <span class="onboard-dot"></span>
+            <span class="onboard-dot"></span>
+            <span class="onboard-dot"></span>
+          </span>
+          <span class="icon-btn" aria-hidden="true"></span>
+        </div>
+
+        <div class="scroll">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:var(--space-md)">
+            <img class="onboard-logo" src="assets/app_logo.png" alt="">
+            <div class="t-section u-center">Selamat datang di Ara Money</div>
+            <div class="t-body-sm u-center" style="color:var(--text-muted)">Teman setia mahasiswi untuk atur jajan, menabung, dan bebas cemas di akhir bulan.</div>
+          </div>
+
+          <div class="field">
+            <span class="field__label">Nama panggilan</span>
+            <span class="field__box"><span class="t-body" style="color:var(--text-muted)">Mis. Ara</span></span>
+          </div>
+
+          <div class="watermark" aria-hidden="true">✨ hansara 🌸</div>
+          <div class="footer-space"></div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:var(--space-xs);padding:0 var(--space-screen) var(--space-sm)">
+          <button class="btn btn--primary btn--block" type="button">Lanjut</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="legend">
+  <b>Catatan:</b> logo adalah <b>aset asli aplikasi</b> (<code>res/drawable/app_logo.png</code>, disalin ke
+  <code>mockups/assets/</code>) — bukan placeholder. Indikator langkah: pil aktif 24×10dp vs 10×10dp
+  (aplikasi memakai radius 5dp; di sini dibulatkan penuh agar tetap pada skala radius token).
+  Tombol kembali tidak muncul pada langkah pertama; slot kosong 48dp dijaga agar judul tidak bergeser.
+</footer>
+
+<script src="_shared.js"></script>
+</body>
+</html>

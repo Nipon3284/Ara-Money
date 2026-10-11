@@ -1,0 +1,261 @@
+/* =====================================================================
+   Ara Money — Design Tokens (Sakura Refine)
+   =====================================================================
+   SUMBER (diverifikasi dari kode, bukan rekaan):
+   - app/src/main/java/com/aramoney/app/presentation/theme/Color.kt
+   - app/src/main/java/com/aramoney/app/presentation/theme/Theme.kt
+   - app/src/main/java/com/aramoney/app/presentation/theme/Type.kt
+   - app/src/main/java/com/aramoney/app/presentation/theme/Shape.kt
+   Berkas ini BUKAN masukan untuk build Android. Ia hanya salinan token
+   untuk artefak desain di ./design agar mockup HTML dan spesifikasi
+   Compose memakai nilai yang sama.
+   Catatan: font asli (Poppins, Nunito) dibundel di app/src/main/res/font
+   dan dimuat Compose lewat Type.kt. Di browser tidak tersedia, sehingga
+   di sini dipakai fallback web-safe yang tercatat pada --font-stack-note.
+   ===================================================================== */
+
+:root {
+  /* ---------- RAW: warna palet light ("Sakura Day") ---------- */
+  --raw-primary-sakura-pink: #F48FB1;
+  --raw-primary-sakura-pink-light: #F8BBD0;
+  --raw-primary-sakura-pink-container: #FFE4EC;
+  --raw-secondary-lavender: #CE93D8;
+  --raw-secondary-lavender-light: #E1BEE7;
+  --raw-tertiary-peach: #FFCCBC;
+  --raw-deep-berry: #6A1B9A;
+  --raw-deep-berry-dark: #4A154B;
+  --raw-background-cream: #FFF9FB;
+  --raw-surface-card: #FFF0F5;
+  --raw-surface-elevated: #FFFFFF;
+  --raw-error-soft-red: #E57373;
+  --raw-success-mint-green: #A5D6A7;
+  --raw-border-soft-pink: #F3D9E4;
+  --raw-primary-action: #C2185B;   /* teks putih di atasnya lolos WCAG AA */
+  --raw-danger-action: #C62828;
+  --raw-income-green: #2E7D32;
+  --raw-warning-orange: #E65100;
+  --raw-text-secondary-light: #8E6593;
+  --raw-text-muted-light: #B89ABF;
+  --raw-divider-soft: #F7E6EE;
+
+  /* ---------- RAW: warna palet dark ("Sakura Night") ---------- */
+  --raw-background-dark: #2A1B2E;
+  --raw-surface-dark: #3B2440;
+  --raw-surface-card-dark: #432849;
+  --raw-surface-elevated-dark: #4F3057;
+  --raw-primary-dark: #F48FB1;
+  --raw-text-primary-dark: #F8E9F0;
+  --raw-text-secondary-dark: #D8B8DD;
+  --raw-text-muted-dark: #9E7C9E;
+  --raw-border-dark-pink: #55325C;
+  --raw-on-primary-dark: #3B003E;
+  --raw-primary-container-dark: #5E2063;
+  --raw-secondary-container-dark: #562863;
+  --raw-on-secondary-dark: #3D1449;
+  --raw-on-tertiary-dark: #4A2016;
+  --raw-outline-variant-dark: #45244C;
+  --raw-error-dark: #EF9A9A;
+  --raw-on-error-dark: #3C181C;
+
+  /* ---------- RAW: bayangan & gradien ---------- */
+  --raw-soft-shadow-pink: rgba(244, 143, 177, 0.22);
+  --raw-soft-shadow-dark: rgba(0, 0, 0, 0.35);
+  --raw-hero-gradient-start: #E27399;
+  --raw-hero-gradient-end: #A566B0;
+
+  /* ---------- RAW: palet status empatik ---------- */
+  --raw-status-safe-bg-light: #E8F5E9;
+  --raw-status-safe-text-light: #1B5E20;
+  --raw-status-warning-bg-light: #FFF8E1;
+  --raw-status-warning-text-light: #B45309;
+  --raw-status-danger-bg-light: #FFEBEE;
+  --raw-status-danger-text-light: #B71C1C;
+  --raw-status-safe-bg-dark: #1C3421;
+  --raw-status-safe-text-dark: #A5D6A7;
+  --raw-status-warning-bg-dark: #3E2C0D;
+  --raw-status-warning-text-dark: #FFE082;
+  --raw-status-danger-bg-dark: #3C181C;
+  --raw-status-danger-text-dark: #FFCDD2;
+
+  /* ---------- RAW: tipografi ---------- */
+  --font-heading: "Poppins", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Nunito", "Segoe UI", system-ui, sans-serif;
+  --font-stack-note: "Poppins & Nunito dibundel offline di res/font; di browser dipakai fallback web-safe.";
+
+  /* skala ukuran teks (dari Type.kt) */
+  --type-display-large: 32px;   --type-display-large-lh: 40px;
+  --type-display-medium: 28px;  --type-display-medium-lh: 36px;
+  --type-headline-medium: 24px; --type-headline-medium-lh: 32px;
+  --type-headline-small: 20px;  --type-headline-small-lh: 28px;
+  --type-title-large: 18px;     --type-title-large-lh: 24px;
+  --type-title-medium: 16px;    --type-title-medium-lh: 22px;
+  --type-title-small: 14px;     --type-title-small-lh: 20px;
+  --type-body-large: 16px;      --type-body-large-lh: 24px;
+  --type-body-medium: 14px;     --type-body-medium-lh: 20px;
+  --type-body-small: 12px;      --type-body-small-lh: 16px;
+  --type-label-large: 14px;     --type-label-large-lh: 20px;
+  --type-label-medium: 13px;    --type-label-medium-lh: 18px;
+  --type-label-small: 12px;     --type-label-small-lh: 16px;
+  --type-minimum: 12px;         /* batas terkecil di aplikasi */
+
+  /* ---------- RAW: bentuk, spacing, elevasi ---------- */
+  --radius-extra-small: 8px;   /* Shapes.extraSmall */
+  --radius-small: 12px;        /* Shapes.small + AraShape.chip */
+  --radius-medium: 20px;       /* Shapes.medium + AraShape.card */
+  --radius-large: 28px;        /* Shapes.large + AraShape.sheet + AraShape.dialog */
+  --radius-extra-large: 32px;  /* Shapes.extraLarge */
+  --radius-button: 16px;       /* AraShape.button */
+
+  --space-xxs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-screen: 20px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+
+  --elevation-flat: 0px;
+  --elevation-card-thin: 1px;
+  --elevation-card: 3px;
+  --elevation-raised: 6px;
+  --elevation-hero: 12px;
+
+  --touch-min: 48px;           /* target sentuh minimum */
+  --touch-comfort: 56px;
+  --touch-primary: 52px;       /* AraPrimaryButton (tinggi tetap komponen) */
+}
+
+/* =====================================================================
+   SEMANTIC — LIGHT (default)
+   ===================================================================== */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  --accent: var(--raw-primary-action);
+  --accent-soft: var(--raw-primary-sakura-pink);
+  --accent-container: var(--raw-primary-sakura-pink-container);
+  --on-accent: #FFFFFF;
+  --on-accent-container: var(--raw-deep-berry-dark);
+
+  --action: var(--raw-primary-action);
+  --on-action: #FFFFFF;
+  --danger: var(--raw-danger-action);
+  --on-danger: #FFFFFF;
+
+  --income: var(--raw-income-green);
+  --expense: var(--raw-deep-berry-dark);
+
+  --text-strong: var(--raw-deep-berry-dark);
+  --berry: var(--raw-deep-berry);
+  --text-muted: var(--raw-text-secondary-light);
+  --text-muted-strong: var(--raw-text-muted-light);
+  --border: var(--raw-border-soft-pink);
+  --border-strong: var(--raw-divider-soft);
+  --surface-card: var(--raw-surface-card);
+  --surface-elevated: var(--raw-surface-elevated);
+  --surface-base: var(--raw-background-cream);
+  --selected-container: var(--raw-primary-sakura-pink-container);
+  --on-selected-container: var(--raw-deep-berry-dark);
+  --disabled-container: #E8DCE2;
+  --disabled-content: #7D6A74;
+
+  --warning: var(--raw-warning-orange);
+  --warning-container: var(--raw-status-warning-bg-light);
+  --on-warning-container: var(--raw-status-warning-text-light);
+  --safe-container: var(--raw-status-safe-bg-light);
+  --on-safe-container: var(--raw-status-safe-text-light);
+  --danger-container: var(--raw-status-danger-bg-light);
+  --on-danger-container: var(--raw-status-danger-text-light);
+
+  --hero-gradient: linear-gradient(135deg, var(--raw-hero-gradient-start), var(--raw-hero-gradient-end));
+  --shadow-tint: var(--raw-soft-shadow-pink);
+  --shadow-neutral: rgba(0, 0, 0, 0.06);
+  --on-hero: #FFFFFF;
+  --on-hero-soft: rgba(255, 255, 255, 0.90);
+  --scrim: rgba(0, 0, 0, 0.32);
+  --skeleton-base: var(--raw-surface-card);
+  --page-backdrop: var(--raw-background-cream);
+  --petal-1: rgba(248, 187, 208, 0.28);
+  --petal-2: rgba(244, 143, 177, 0.16);
+  --petal-3: rgba(225, 190, 231, 0.22);
+}
+
+/* =====================================================================
+   SEMANTIC — DARK ("Sakura Night")
+   ===================================================================== */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --accent: var(--raw-primary-sakura-pink);
+  --accent-soft: var(--raw-primary-dark);
+  --accent-container: var(--raw-primary-container-dark);
+  --on-accent: var(--raw-on-primary-dark);
+  --on-accent-container: var(--raw-text-primary-dark);
+
+  --action: var(--raw-primary-action);
+  --on-action: #FFFFFF;
+  --danger: var(--raw-danger-action);
+  --on-danger: #FFFFFF;
+
+  --income: #81C784;
+  --expense: var(--raw-primary-sakura-pink);
+
+  --text-strong: var(--raw-text-primary-dark);
+  --berry: var(--raw-text-primary-dark);
+  --text-muted: var(--raw-text-secondary-dark);
+  --text-muted-strong: var(--raw-text-muted-dark);
+  --border: var(--raw-border-dark-pink);
+  --border-strong: var(--raw-outline-variant-dark);
+  --surface-card: var(--raw-surface-card-dark);
+  --surface-elevated: var(--raw-surface-elevated-dark);
+  --surface-base: var(--raw-background-dark);
+  --selected-container: #562260;
+  --on-selected-container: var(--raw-text-primary-dark);
+  --disabled-container: #422847;
+  --disabled-content: #B7A3AE;
+
+  --warning: #FFB74D;
+  --warning-container: var(--raw-status-warning-bg-dark);
+  --on-warning-container: var(--raw-status-warning-text-dark);
+  --safe-container: var(--raw-status-safe-bg-dark);
+  --on-safe-container: var(--raw-status-safe-text-dark);
+  --danger-container: var(--raw-status-danger-bg-dark);
+  --on-danger-container: var(--raw-status-danger-text-dark);
+
+  --hero-gradient: linear-gradient(135deg, var(--raw-hero-gradient-start), var(--raw-hero-gradient-end));
+  --shadow-tint: var(--raw-soft-shadow-dark);
+  --shadow-neutral: rgba(0, 0, 0, 0.35);
+  --on-hero: #FFFFFF;
+  --on-hero-soft: rgba(255, 255, 255, 0.85);
+  --scrim: rgba(0, 0, 0, 0.45);
+  --skeleton-base: var(--raw-surface-elevated-dark);
+  --page-backdrop: var(--raw-background-dark);
+  --petal-1: rgba(244, 143, 177, 0.10);
+  --petal-2: rgba(206, 147, 216, 0.08);
+  --petal-3: rgba(248, 187, 208, 0.06);
+}
+
+/* =====================================================================
+   Peran tipografi (dipakai komponen mockup)
+   ===================================================================== */
+.type-display-medium { font-family: var(--font-heading); font-size: var(--type-display-medium); line-height: var(--type-display-medium-lh); font-weight: 600; }
+.type-headline-medium { font-family: var(--font-heading); font-size: var(--type-headline-medium); line-height: var(--type-headline-medium-lh); font-weight: 600; }
+.type-headline-small { font-family: var(--font-heading); font-size: var(--type-headline-small); line-height: var(--type-headline-small-lh); font-weight: 600; }
+.type-title-large { font-family: var(--font-heading); font-size: var(--type-title-large); line-height: var(--type-title-large-lh); font-weight: 600; }
+.type-title-medium { font-family: var(--font-heading); font-size: var(--type-title-medium); line-height: var(--type-title-medium-lh); font-weight: 500; }
+.type-title-small { font-family: var(--font-heading); font-size: var(--type-title-small); line-height: var(--type-title-small-lh); font-weight: 500; }
+.type-body-large { font-family: var(--font-body); font-size: var(--type-body-large); line-height: var(--type-body-large-lh); font-weight: 400; }
+.type-body-medium { font-family: var(--font-body); font-size: var(--type-body-medium); line-height: var(--type-body-medium-lh); font-weight: 400; }
+.type-body-small { font-family: var(--font-body); font-size: var(--type-body-small); line-height: var(--type-body-small-lh); font-weight: 400; }
+.type-label-large { font-family: var(--font-body); font-size: var(--type-label-large); line-height: var(--type-label-large-lh); font-weight: 600; }
+.type-label-medium { font-family: var(--font-body); font-size: var(--type-label-medium); line-height: var(--type-label-medium-lh); font-weight: 500; }
+.type-label-small { font-family: var(--font-body); font-size: var(--type-label-small); line-height: var(--type-label-small-lh); font-weight: 500; }
+
+/* Nominal finansial: satu baris, tidak boleh terpotong diam-diam */
+.money {
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+  white-space: nowrap;
+}

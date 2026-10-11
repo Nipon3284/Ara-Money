@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laporan — Kosong Periode · Ara Money Wireframe</title>
+<link rel="stylesheet" href="../design-systems/ara-money/tokens/colors_and_type.css">
+<link rel="stylesheet" href="_shared.css">
+</head>
+<body>
+
+<header class="page-head">
+  <div class="crumb">Ara Money · Mockup · Laporan</div>
+  <h1>Laporan — Kosong (periode tanpa pengeluaran)</h1>
+  <div class="meta">
+    <span class="tag tag--ok">Didukung aplikasi</span>
+    <span class="tag tag--info">Data ilustrasi</span>
+  </div>
+  <div class="toolbar">
+    <button data-toggle-theme="light" aria-pressed="true">Light</button>
+    <button data-toggle-theme="dark" aria-pressed="false">Dark</button>
+    <button data-toggle-fontscale="100" aria-pressed="true">Font 100%</button>
+    <button data-toggle-fontscale="200" aria-pressed="false">Font 200%</button>
+    <button data-toggle-width="320" aria-pressed="true">320dp</button>
+    <button data-toggle-width="411" aria-pressed="false">411dp</button>
+  </div>
+  <p class="notes">
+    Varian empty state Laporan. Salinan dari <code>ReportScreen.kt:991-994</code>.
+    Kartu ringkasan tetap tampil dengan nominal Rp0 (tidak disembunyikan) agar susunan
+    layar stabil antara kondisi kosong dan berisi.
+  </p>
+</header>
+
+<section class="frames">
+  <div class="frame-wrap">
+    <div class="frame-label" data-suffix="Laporan Kosong">320dp · Laporan Kosong</div>
+    <div class="frame" data-width="320" data-theme="light" data-fontscale="100" aria-label="Laporan kosong lebar 320dp">
+      <div class="app">
+        <div class="screen-header">
+          <div class="grow"><div class="t-overline">Evaluasi keuangan</div><div class="t-screen-title">Laporan</div></div>
+        </div>
+        <div class="scroll">
+          <div class="segmented" role="tablist" aria-label="Jenis periode">
+            <span class="seg__item" role="tab" aria-selected="true"><span class="seg__label">Bulanan</span></span>
+            <span class="seg__item" role="tab" aria-selected="false"><span class="seg__label">Harian</span></span>
+            <span class="seg__item" role="tab" aria-selected="false"><span class="seg__label">Rentang</span></span>
+          </div>
+          <div class="segmented" role="tablist" aria-label="Isi laporan">
+            <span class="seg__item" role="tab" aria-selected="true"><span class="seg__label">Ringkasan</span></span>
+            <span class="seg__item" role="tab" aria-selected="false"><span class="seg__label">Kategori</span></span>
+            <span class="seg__item" role="tab" aria-selected="false"><span class="seg__label">Transaksi</span></span>
+          </div>
+          <div class="card card--thin">
+            <div class="row row--plain"><span class="icon-btn" aria-hidden="true">‹</span><span class="t-label grow" style="text-align:center">Oktober 2026</span><span class="icon-btn" aria-hidden="true">›</span></div>
+          </div>
+          <section class="card">
+            <div class="card__head"><span class="t-label">Pengeluaran</span><span class="t-row-title money" style="color:var(--expense)">Rp0</span></div>
+            <div class="card__head"><span class="t-label">Pemasukan</span><span class="t-row-title money" style="color:var(--income)">Rp0</span></div>
+            <div class="card__head"><span class="t-label">Sisa Saku (Pemasukan − Pengeluaran)</span><span class="t-row-title money">Rp0</span></div>
+          </section>
+          <section class="empty">
+            <span class="empty__art" aria-hidden="true">◇</span>
+            <div class="t-section">Belum ada pengeluaran di periode ini</div>
+            <div class="t-body-sm" style="color:var(--text-muted)">Catatan keuangan Kakak di periode ini masih bersih dan rapi!</div>
+          </section>
+          <div class="watermark" aria-hidden="true">✨ hansara 🌸</div>
+          <div class="footer-space"></div>
+        </div>
+        <nav class="bottombar" aria-label="Navigasi bawah">
+          <span class="bottombar__item"><span class="dot"></span>Beranda</span>
+          <span class="bottombar__item" aria-current="page"><span class="dot"></span>Laporan</span>
+          <span class="bottombar__item"><span class="dot"></span>Utang</span>
+          <span class="bottombar__item"><span class="dot"></span>Pengaturan</span>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <div class="frame-wrap">
+    <div class="frame-label" data-suffix="Laporan Kosong">411dp · Laporan Kosong</div>
+    <div class="frame" data-width="411" data-theme="light" data-fontscale="100" aria-label="Laporan kosong lebar 411dp">
+      <div class="app">
+        <div class="screen-header">
+          <div class="grow"><div class="t-overline">Evaluasi keuangan</div><div class="t-screen-title">Laporan</div></div>
+        </div>
+        <div class="scroll">
+          <div class="segmented" role="tablist" aria-label="Jenis periode">
+            <span class="seg__item" role="tab" aria-selected="true"><span class="seg__label">Bulanan</span></span>
+            <span class="seg__item" role="tab" aria-selected="false"><span class="seg__label">Harian</span></span>
+            <span class="seg__item" role="tab" aria-selected="false"><span class="seg__label">Rentang</span></span>
+          </div>
+          <div class="segmented" role="tablist" aria-label="Isi laporan">
+            <span class="seg__item" role="tab" aria-selected="true"><span class="seg__label">Ringkasan</span></span>
+            <span class="seg__item" role="tab" aria-selected="false"><span class="seg__label">Kategori</span></span>
+            <span class="seg__item" role="tab" aria-selected="false"><span class="seg__label">Transaksi</span></span>
+          </div>
+          <div class="card card--thin">
+            <div class="row row--plain"><span class="icon-btn" aria-hidden="true">‹</span><span class="t-label grow" style="text-align:center">Oktober 2026</span><span class="icon-btn" aria-hidden="true">›</span></div>
+          </div>
+          <section class="card">
+            <div class="card__head"><span class="t-label">Pengeluaran</span><span class="t-row-title money" style="color:var(--expense)">Rp0</span></div>
+            <div class="card__head"><span class="t-label">Pemasukan</span><span class="t-row-title money" style="color:var(--income)">Rp0</span></div>
+            <div class="card__head"><span class="t-label">Sisa Saku (Pemasukan − Pengeluaran)</span><span class="t-row-title money">Rp0</span></div>
+          </section>
+          <section class="empty">
+            <span class="empty__art" aria-hidden="true">◇</span>
+            <div class="t-section">Belum ada pengeluaran di periode ini</div>
+            <div class="t-body-sm" style="color:var(--text-muted)">Catatan keuangan Kakak di periode ini masih bersih dan rapi!</div>
+          </section>
+          <div class="watermark" aria-hidden="true">✨ hansara 🌸</div>
+          <div class="footer-space"></div>
+        </div>
+        <nav class="bottombar" aria-label="Navigasi bawah">
+          <span class="bottombar__item"><span class="dot"></span>Beranda</span>
+          <span class="bottombar__item" aria-current="page"><span class="dot"></span>Laporan</span>
+          <span class="bottombar__item"><span class="dot"></span>Utang</span>
+          <span class="bottombar__item"><span class="dot"></span>Pengaturan</span>
+        </nav>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="legend">
+  <b>Catatan:</b> angka Rp0 pada kartu ringkasan adalah kondisi nyata
+  (<code>PeriodReportData</code> default) — bukan data ilustrasi yang dikarang.
+</footer>
+
+<script src="_shared.js"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kelola Kategori — Kosong · Ara Money Wireframe</title>
+<link rel="stylesheet" href="../design-systems/ara-money/tokens/colors_and_type.css">
+<link rel="stylesheet" href="_shared.css">
+</head>
+<body>
+
+<header class="page-head">
+  <div class="crumb">Ara Money · Mockup · Kelola Kategori</div>
+  <h1>Kelola Kategori — Kosong (per tab)</h1>
+  <div class="meta">
+    <span class="tag tag--ok">Didukung aplikasi</span>
+    <span class="tag tag--plan">Loading awal: RENCANA</span>
+    <span class="tag tag--info">Data ilustrasi</span>
+  </div>
+  <div class="toolbar">
+    <button data-toggle-theme="light" aria-pressed="true">Light</button>
+    <button data-toggle-theme="dark" aria-pressed="false">Dark</button>
+    <button data-toggle-fontscale="100" aria-pressed="true">Font 100%</button>
+    <button data-toggle-fontscale="200" aria-pressed="false">Font 200%</button>
+    <button data-toggle-width="320" aria-pressed="true">320dp</button>
+    <button data-toggle-width="411" aria-pressed="false">411dp</button>
+  </div>
+  <p class="notes">
+    Header: tombol kembali + tombol tambah (48dp, <code>contentDescription = "Tambah kategori"</code>).
+    Segmented berisi jumlah: "Semua (0)", "Pengeluaran (0)", "Pemasukan (0)".
+    Salinan dari <code>ManageCategoriesScreen.kt:179-188</code>.
+  </p>
+</header>
+
+<section class="frames">
+  <div class="frame-wrap">
+    <div class="frame-label" data-suffix="Kategori Kosong">320dp · Kategori Kosong</div>
+    <div class="frame" data-width="320" data-theme="light" data-fontscale="100" aria-label="Kelola kategori kosong lebar 320dp">
+      <div class="app">
+        <div class="screen-header">
+          <button class="icon-btn" type="button" aria-label="Kembali">←</button>
+          <div class="grow"><div class="t-overline">Pengaturan</div><div class="t-screen-title">Kategori</div></div>
+          <button class="icon-btn" type="button" aria-label="Tambah kategori">+</button>
+        </div>
+        <div class="scroll">
+          <div class="t-body-sm" style="color:var(--text-muted)">Pilih tab untuk memfilter kategori pengeluaran atau pemasukan.</div>
+
+          <div class="segmented" role="tablist" aria-label="Filter kategori">
+            <span class="seg__item" role="tab" aria-selected="true"><span class="seg__label">Semua</span><span class="seg__count">0</span></span>
+            <span class="seg__item" role="tab" aria-selected="false"><span class="seg__label">Pengeluaran</span><span class="seg__count">0</span></span>
+            <span class="seg__item" role="tab" aria-selected="false"><span class="seg__label">Pemasukan</span><span class="seg__count">0</span></span>
+          </div>
+
+          <section class="empty">
+            <span class="empty__art" aria-hidden="true">＋</span>
+            <div class="t-section">Belum ada kategori di sini</div>
+            <div class="t-body-sm" style="color:var(--text-muted)">Tambahkan kategori baru agar transaksi lebih rapi.</div>
+            <button class="btn btn--ghost" type="button">Tambah kategori</button>
+          </section>
+          <div class="footer-space"></div>
+        </div>
+        <nav class="bottombar" aria-label="Navigasi bawah">
+          <span class="bottombar__item"><span class="dot"></span>Beranda</span>
+          <span class="bottombar__item"><span class="dot"></span>Laporan</span>
+          <span class="bottombar__item"><span class="dot"></span>Utang</span>
+          <span class="bottombar__item"><span class="dot"></span>Pengaturan</span>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <div class="frame-wrap">
+    <div class="frame-label" data-suffix="Kategori Kosong">411dp · Kategori Kosong</div>
+    <div class="frame" data-width="411" data-theme="light" data-fontscale="100" aria-label="Kelola kategori kosong lebar 411dp">
+      <div class="app">
+        <div class="screen-header">
+          <button class="icon-btn" type="button" aria-label="Kembali">←</button>
+          <div class="grow"><div class="t-overline">Pengaturan</div><div class="t-screen-title">Kategori</div></div>
+          <button class="icon-btn" type="button" aria-label="Tambah kategori">+</button>
+        </div>
+        <div class="scroll">
+          <div class="t-body-sm" style="color:var(--text-muted)">Pilih tab untuk memfilter kategori pengeluaran atau pemasukan.</div>
+
+          <div class="segmented" role="tablist" aria-label="Filter kategori">
+            <span class="seg__item" role="tab" aria-selected="true"><span class="seg__label">Semua</span><span class="seg__count">0</span></span>
+            <span class="seg__item" role="tab" aria-selected="false"><span class="seg__label">Pengeluaran</span><span class="seg__count">0</span></span>
+            <span class="seg__item" role="tab" aria-selected="false"><span class="seg__label">Pemasukan</span><span class="seg__count">0</span></span>
+          </div>
+
+          <section class="empty">
+            <span class="empty__art" aria-hidden="true">＋</span>
+            <div class="t-section">Belum ada kategori di sini</div>
+            <div class="t-body-sm" style="color:var(--text-muted)">Tambahkan kategori baru agar transaksi lebih rapi.</div>
+            <button class="btn btn--ghost" type="button">Tambah kategori</button>
+          </section>
+          <div class="footer-space"></div>
+        </div>
+        <nav class="bottombar" aria-label="Navigasi bawah">
+          <span class="bottombar__item"><span class="dot"></span>Beranda</span>
+          <span class="bottombar__item"><span class="dot"></span>Laporan</span>
+          <span class="bottombar__item"><span class="dot"></span>Utang</span>
+          <span class="bottombar__item"><span class="dot"></span>Pengaturan</span>
+        </nav>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="legend">
+  <b>Catatan audit:</b> instruksi pada layar menyatakan "Kategori yang sudah dipakai transaksi
+  tidak bisa dihapus", padahal kode menghapus dan mengalihkan transaksi ke kategori
+  cadangan. Perbaikan salinan ini akan dicatat sebagai perbaikan V1 (copy saja).
+</footer>
+
+<script src="_shared.js"></script>
+</body>
+</html>

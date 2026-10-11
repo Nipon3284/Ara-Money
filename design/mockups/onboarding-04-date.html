@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Onboarding — Tanggal Kiriman · Ara Money Wireframe</title>
+<link rel="stylesheet" href="../design-systems/ara-money/tokens/colors_and_type.css">
+<link rel="stylesheet" href="_shared.css">
+</head>
+<body>
+
+<header class="page-head">
+  <div class="crumb">Ara Money · Mockup · Onboarding</div>
+  <h1>Onboarding — Langkah 4 dari 4: Tanggal Kiriman</h1>
+  <div class="meta">
+    <span class="tag tag--ok">Didukung aplikasi</span>
+    <span class="tag tag--info">Data ilustrasi</span>
+  </div>
+  <div class="toolbar">
+    <button data-toggle-theme="light" aria-pressed="true">Light</button>
+    <button data-toggle-theme="dark" aria-pressed="false">Dark</button>
+    <button data-toggle-fontscale="100" aria-pressed="true">Font 100%</button>
+    <button data-toggle-fontscale="200" aria-pressed="false">Font 200%</button>
+    <button data-toggle-width="320" aria-pressed="true">320dp</button>
+    <button data-toggle-width="411" aria-pressed="false">411dp</button>
+  </div>
+  <p class="notes">
+    Sumber: <code>OnboardingScreen.kt</code> langkah 4 (StepAllowanceDate). DatePicker M3 hanya menerima
+    <b>hari ini dan seterusnya</b> (<code>TodayOrFutureSelectableDates</code>). Langkah terakhir punya aksi
+    sekunder "Lewati, atur nanti di Pengaturan" — keduanya 48dp+.
+  </p>
+</header>
+
+<section class="frames">
+  <div class="frame-wrap">
+    <div class="frame-label" data-suffix="Onboarding Tanggal">320dp · Onboarding Tanggal</div>
+    <div class="frame" data-width="320" data-theme="light" data-fontscale="100" aria-label="Onboarding langkah tanggal kiriman lebar 320dp">
+      <div class="app">
+        <div class="onboard-top">
+          <span class="icon-btn" aria-hidden="true">‹</span>
+          <span class="onboard-dots" role="img" aria-label="Langkah 4 dari 4">
+            <span class="onboard-dot"></span>
+            <span class="onboard-dot"></span>
+            <span class="onboard-dot"></span>
+            <span class="onboard-dot onboard-dot--on"></span>
+          </span>
+          <span class="icon-btn" aria-hidden="true"></span>
+        </div>
+
+        <div class="scroll">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:var(--space-md)">
+            <span class="onboard-icon" aria-hidden="true">31</span>
+            <div class="t-section u-center">Kapan uang kiriman berikutnya?</div>
+            <div class="t-body-sm u-center" style="color:var(--text-muted)">Supaya Ara bisa mengingatkan kalau saldo diperkirakan habis sebelum kiriman datang.</div>
+          </div>
+
+          <div class="placeholder-box">DatePicker Material 3 — pratinjau (hanya hari ini &amp; tanggal setelahnya)</div>
+
+          <section class="card card--selected" aria-label="Estimasi jatah aman">
+            <div class="t-label">14 Okt 2026 • 3 hari lagi</div>
+            <div class="t-body-sm">Supaya cukup sampai hari itu, jatah aman Kakak sekitar Rp200.000/hari.</div>
+          </section>
+
+          <div class="footer-space"></div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:var(--space-xs);padding:0 var(--space-screen) var(--space-sm)">
+          <button class="btn btn--primary btn--block" type="button">Mulai Kelola Keuangan</button>
+          <button class="btn btn--ghost btn--block" type="button">Lewati, atur nanti di Pengaturan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="frame-wrap">
+    <div class="frame-label" data-suffix="Onboarding Tanggal">411dp · Onboarding Tanggal</div>
+    <div class="frame" data-width="411" data-theme="light" data-fontscale="100" aria-label="Onboarding langkah tanggal kiriman lebar 411dp">
+      <div class="app">
+        <div class="onboard-top">
+          <span class="icon-btn" aria-hidden="true">‹</span>
+          <span class="onboard-dots" role="img" aria-label="Langkah 4 dari 4">
+            <span class="onboard-dot"></span>
+            <span class="onboard-dot"></span>
+            <span class="onboard-dot"></span>
+            <span class="onboard-dot onboard-dot--on"></span>
+          </span>
+          <span class="icon-btn" aria-hidden="true"></span>
+        </div>
+
+        <div class="scroll">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:var(--space-md)">
+            <span class="onboard-icon" aria-hidden="true">31</span>
+            <div class="t-section u-center">Kapan uang kiriman berikutnya?</div>
+            <div class="t-body-sm u-center" style="color:var(--text-muted)">Supaya Ara bisa mengingatkan kalau saldo diperkirakan habis sebelum kiriman datang.</div>
+          </div>
+
+          <div class="placeholder-box">DatePicker Material 3 — pratinjau (hanya hari ini &amp; tanggal setelahnya)</div>
+
+          <section class="card card--selected" aria-label="Estimasi jatah aman">
+            <div class="t-label">14 Okt 2026 • 3 hari lagi</div>
+            <div class="t-body-sm">Supaya cukup sampai hari itu, jatah aman Kakak sekitar Rp200.000/hari.</div>
+          </section>
+
+          <div class="footer-space"></div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:var(--space-xs);padding:0 var(--space-screen) var(--space-sm)">
+          <button class="btn btn--primary btn--block" type="button">Mulai Kelola Keuangan</button>
+          <button class="btn btn--ghost btn--block" type="button">Lewati, atur nanti di Pengaturan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="legend">
+  <b>Catatan:</b> ikon "31" adalah <b>placeholder</b> — aslinya Material Symbols <code>CalendarMonth</code>
+  40dp warna aksen. DatePicker digambar sebagai <b>placeholder berlabel</b> (bukan render asli); aturan
+  tanggal hanya hari ini &amp; setelahnya sudah diterapkan di aplikasi.
+</footer>
+
+<script src="_shared.js"></script>
+</body>
+</html>

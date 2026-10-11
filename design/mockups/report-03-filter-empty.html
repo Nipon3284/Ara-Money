@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laporan — Kosong karena Filter Kategori · Ara Money Wireframe</title>
+<link rel="stylesheet" href="../design-systems/ara-money/tokens/colors_and_type.css">
+<link rel="stylesheet" href="_shared.css">
+</head>
+<body>
+
+<header class="page-head">
+  <div class="crumb">Ara Money · Mockup · Laporan</div>
+  <h1>Laporan — Kosong karena filter kategori</h1>
+  <div class="meta">
+    <span class="tag tag--ok">Didukung aplikasi · selectedCategoryId</span>
+    <span class="tag tag--info">Data ilustrasi</span>
+  </div>
+  <div class="toolbar">
+    <button data-toggle-theme="light" aria-pressed="true">Light</button>
+    <button data-toggle-theme="dark" aria-pressed="false">Dark</button>
+    <button data-toggle-fontscale="100" aria-pressed="true">Font 100%</button>
+    <button data-toggle-fontscale="200" aria-pressed="false">Font 200%</button>
+    <button data-toggle-width="320" aria-pressed="true">320dp</button>
+    <button data-toggle-width="411" aria-pressed="false">411dp</button>
+  </div>
+  <p class="notes">
+    Salinan dari <code>ReportScreen.kt:428-433</code>. Filter kategori aktif ditandai
+    dengan judul "Transaksi Terfilter" (bukan "Semua Transaksi") agar pengguna tahu
+    daftar sedang difilter. Filter dihapus dengan menekan kategori yang sama sekali lagi.
+  </p>
+</header>
+
+<section class="frames">
+  <div class="frame-wrap">
+    <div class="frame-label" data-suffix="Filter Kategori Kosong">320dp · Filter Kategori Kosong</div>
+    <div class="frame" data-width="320" data-theme="light" data-fontscale="100" aria-label="Laporan kosong karena filter lebar 320dp">
+      <div class="app">
+        <div class="screen-header">
+          <div class="grow"><div class="t-overline">Evaluasi keuangan</div><div class="t-screen-title">Laporan</div></div>
+        </div>
+        <div class="scroll">
+          <div class="segmented" role="tablist" aria-label="Jenis periode">
+            <span class="seg__item" role="tab" aria-selected="true"><span class="seg__label">Bulanan</span></span>
+            <span class="seg__item" role="tab" aria-selected="false"><span class="seg__label">Harian</span></span>
+            <span class="seg__item" role="tab" aria-selected="false"><span class="seg__label">Rentang</span></span>
+          </div>
+          <div class="segmented" role="tablist" aria-label="Isi laporan">
+            <span class="seg__item" role="tab" aria-selected="false"><span class="seg__label">Ringkasan</span></span>
+            <span class="seg__item" role="tab" aria-selected="false"><span class="seg__label">Kategori</span></span>
+            <span class="seg__item" role="tab" aria-selected="true"><span class="seg__label">Transaksi</span></span>
+          </div>
+          <div class="card card--thin">
+            <div class="row row--plain"><span class="icon-btn" aria-hidden="true">‹</span><span class="t-label grow" style="text-align:center">Oktober 2026</span><span class="icon-btn" aria-hidden="true">›</span></div>
+          </div>
+          <div class="chips" role="radiogroup" aria-label="Filter kategori">
+            <span class="chip" role="radio" aria-checked="false" tabindex="0">Semua</span>
+            <span class="chip" role="radio" aria-checked="true" tabindex="0">Skincare &amp; Make-up</span>
+            <span class="chip" role="radio" aria-checked="false" tabindex="0">Kopi &amp; Boba</span>
+          </div>
+          <section class="card card--thin">
+            <div class="card__head"><span class="t-section">Transaksi Terfilter</span><span class="badge badge--accent t-caption">0 catatan</span></div>
+          </section>
+          <section class="empty">
+            <span class="empty__art" aria-hidden="true">◇</span>
+            <div class="t-section">Tidak ada transaksi pada periode ini</div>
+            <div class="t-body-sm" style="color:var(--text-muted)">Ketuk kategori yang sama sekali lagi untuk menghapus filter.</div>
+          </section>
+          <div class="watermark" aria-hidden="true">✨ hansara 🌸</div>
+          <div class="footer-space"></div>
+        </div>
+        <nav class="bottombar" aria-label="Navigasi bawah">
+          <span class="bottombar__item"><span class="dot"></span>Beranda</span>
+          <span class="bottombar__item" aria-current="page"><span class="dot"></span>Laporan</span>
+          <span class="bottombar__item"><span class="dot"></span>Utang</span>
+          <span class="bottombar__item"><span class="dot"></span>Pengaturan</span>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <div class="frame-wrap">
+    <div class="frame-label" data-suffix="Filter Kategori Kosong">411dp · Filter Kategori Kosong</div>
+    <div class="frame" data-width="411" data-theme="light" data-fontscale="100" aria-label="Laporan kosong karena filter lebar 411dp">
+      <div class="app">
+        <div class="screen-header">
+          <div class="grow"><div class="t-overline">Evaluasi keuangan</div><div class="t-screen-title">Laporan</div></div>
+        </div>
+        <div class="scroll">
+          <div class="segmented" role="tablist" aria-label="Jenis periode">
+            <span class="seg__item" role="tab" aria-selected="true"><span class="seg__label">Bulanan</span></span>
+            <span class="seg__item" role="tab" aria-selected="false"><span class="seg__label">Harian</span></span>
+            <span class="seg__item" role="tab" aria-selected="false"><span class="seg__label">Rentang</span></span>
+          </div>
+          <div class="segmented" role="tablist" aria-label="Isi laporan">
+            <span class="seg__item" role="tab" aria-selected="false"><span class="seg__label">Ringkasan</span></span>
+            <span class="seg__item" role="tab" aria-selected="false"><span class="seg__label">Kategori</span></span>
+            <span class="seg__item" role="tab" aria-selected="true"><span class="seg__label">Transaksi</span></span>
+          </div>
+          <div class="card card--thin">
+            <div class="row row--plain"><span class="icon-btn" aria-hidden="true">‹</span><span class="t-label grow" style="text-align:center">Oktober 2026</span><span class="icon-btn" aria-hidden="true">›</span></div>
+          </div>
+          <div class="chips" role="radiogroup" aria-label="Filter kategori">
+            <span class="chip" role="radio" aria-checked="false" tabindex="0">Semua</span>
+            <span class="chip" role="radio" aria-checked="true" tabindex="0">Skincare &amp; Make-up</span>
+            <span class="chip" role="radio" aria-checked="false" tabindex="0">Kopi &amp; Boba</span>
+          </div>
+          <section class="card card--thin">
+            <div class="card__head"><span class="t-section">Transaksi Terfilter</span><span class="badge badge--accent t-caption">0 catatan</span></div>
+          </section>
+          <section class="empty">
+            <span class="empty__art" aria-hidden="true">◇</span>
+            <div class="t-section">Tidak ada transaksi pada periode ini</div>
+            <div class="t-body-sm" style="color:var(--text-muted)">Ketuk kategori yang sama sekali lagi untuk menghapus filter.</div>
+          </section>
+          <div class="watermark" aria-hidden="true">✨ hansara 🌸</div>
+          <div class="footer-space"></div>
+        </div>
+        <nav class="bottombar" aria-label="Navigasi bawah">
+          <span class="bottombar__item"><span class="dot"></span>Beranda</span>
+          <span class="bottombar__item" aria-current="page"><span class="dot"></span>Laporan</span>
+          <span class="bottombar__item"><span class="dot"></span>Utang</span>
+          <span class="bottombar__item"><span class="dot"></span>Pengaturan</span>
+        </nav>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="legend">
+  <b>Catatan:</b> perubahan nama judul ("Semua Transaksi" → "Transaksi Terfilter")
+  sudah merupakan perilaku aplikasi saat ini; mockup hanya memastikannya terbaca
+  pada lebar kecil dan font besar.
+</footer>
+
+<script src="_shared.js"></script>
+</body>
+</html>

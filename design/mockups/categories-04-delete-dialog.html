@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kelola Kategori — Dialog Hapus · Ara Money Wireframe</title>
+<link rel="stylesheet" href="../design-systems/ara-money/tokens/colors_and_type.css">
+<link rel="stylesheet" href="_shared.css">
+</head>
+<body>
+
+<header class="page-head">
+  <div class="crumb">Ara Money · Mockup · Kelola Kategori</div>
+  <h1>Kelola Kategori — Dialog hapus kategori</h1>
+  <div class="meta">
+    <span class="tag tag--ok">Didukung aplikasi</span>
+    <span class="tag tag--plan">Seragamkan ke AraConfirmDialog: V1</span>
+    <span class="tag tag--info">Data ilustrasi</span>
+  </div>
+  <div class="toolbar">
+    <button data-toggle-theme="light" aria-pressed="true">Light</button>
+    <button data-toggle-theme="dark" aria-pressed="false">Dark</button>
+    <button data-toggle-fontscale="100" aria-pressed="true">Font 100%</button>
+    <button data-toggle-fontscale="200" aria-pressed="false">Font 200%</button>
+    <button data-toggle-width="320" aria-pressed="true">320dp</button>
+    <button data-toggle-width="411" aria-pressed="false">411dp</button>
+  </div>
+  <p class="notes">
+    Dialog hapus kategori adalah <code>AlertDialog</code> lokal
+    (<code>ManageCategoriesScreen.kt:566-614</code>) yang <b>belum</b> memakai
+    <code>AraConfirmDialog</code> dan tombolnya ditulis manual (radius 14dp).
+    Perbaikan V1: pakai `AraConfirmDialog` (bentuk 28dp, tombol 48dp) tanpa mengubah
+    salinan atau logika.
+  </p>
+</header>
+
+<section class="frames">
+  <div class="frame-wrap">
+    <div class="frame-label" data-suffix="Dialog Hapus Kategori">320dp · Dialog Hapus Kategori</div>
+    <div class="frame" data-width="320" data-theme="light" data-fontscale="100" aria-label="Dialog hapus kategori lebar 320dp">
+      <div class="app">
+        <div class="screen-header">
+          <button class="icon-btn" type="button" aria-label="Kembali">←</button>
+          <div class="grow"><div class="t-overline">Pengaturan</div><div class="t-screen-title">Kategori</div></div>
+          <button class="icon-btn" type="button" aria-label="Tambah kategori">+</button>
+        </div>
+        <div class="scroll" style="padding-bottom:var(--space-xs)">
+          <div class="row">
+            <span class="row__icon" aria-hidden="true">La</span>
+            <span class="row__body"><span class="t-row-title clip-1">Laundry</span><span class="t-caption row__sub">Pengeluaran • kustom</span></span>
+            <span class="row__trail"><span class="icon-btn" aria-label="Hapus kategori Laundry">🗑</span></span>
+          </div>
+        </div>
+
+        <div class="scrim scrim--center">
+          <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="delkat-t">
+            <span class="dialog__icon" aria-hidden="true">!</span>
+            <div class="t-hero-title" id="delkat-t">Hapus kategori?</div>
+            <div class="t-body-sm" style="color:var(--text-muted)">Kamu yakin ingin menghapus kategori 'Laundry'?</div>
+            <div class="t-body-sm" style="color:var(--text-muted)">Catatan transaksi yang menggunakan kategori ini akan dialihkan secara otomatis ke kategori 'Pengeluaran Lainnya' agar riwayat keuanganmu tetap aman dan rapi.</div>
+            <div class="dialog__actions">
+              <button class="btn btn--danger" type="button">Hapus</button>
+              <button class="btn btn--ghost" type="button">Batal</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="frame-wrap">
+    <div class="frame-label" data-suffix="Dialog Hapus Kategori">411dp · Dialog Hapus Kategori</div>
+    <div class="frame" data-width="411" data-theme="light" data-fontscale="100" aria-label="Dialog hapus kategori lebar 411dp">
+      <div class="app">
+        <div class="screen-header">
+          <button class="icon-btn" type="button" aria-label="Kembali">←</button>
+          <div class="grow"><div class="t-overline">Pengaturan</div><div class="t-screen-title">Kategori</div></div>
+          <button class="icon-btn" type="button" aria-label="Tambah kategori">+</button>
+        </div>
+        <div class="scroll" style="padding-bottom:var(--space-xs)">
+          <div class="row">
+            <span class="row__icon" aria-hidden="true">La</span>
+            <span class="row__body"><span class="t-row-title clip-1">Laundry</span><span class="t-caption row__sub">Pengeluaran • kustom</span></span>
+            <span class="row__trail"><span class="icon-btn" aria-label="Hapus kategori Laundry">🗑</span></span>
+          </div>
+        </div>
+
+        <div class="scrim scrim--center">
+          <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="delkat-t2">
+            <span class="dialog__icon" aria-hidden="true">!</span>
+            <div class="t-hero-title" id="delkat-t2">Hapus kategori?</div>
+            <div class="t-body-sm" style="color:var(--text-muted)">Kamu yakin ingin menghapus kategori 'Laundry'?</div>
+            <div class="t-body-sm" style="color:var(--text-muted)">Catatan transaksi yang menggunakan kategori ini akan dialihkan secara otomatis ke kategori 'Pengeluaran Lainnya' agar riwayat keuanganmu tetap aman dan rapi.</div>
+            <div class="dialog__actions">
+              <button class="btn btn--danger" type="button">Hapus</button>
+              <button class="btn btn--ghost" type="button">Batal</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="legend">
+  <b>Fakta yang dipertahankan:</b> kategori sistem (Hutang/Piutang) tidak menampilkan tombol
+  hapus; minimal satu kategori per jenis tetap dijaga; jika tidak ada kategori cadangan,
+  penghapusan dibatalkan dan snackbar menjelaskan alasannya.
+</footer>
+
+<script src="_shared.js"></script>
+</body>
+</html>

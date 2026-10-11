@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Utang &amp; Piutang — Berisi · Ara Money Wireframe</title>
+<link rel="stylesheet" href="../design-systems/ara-money/tokens/colors_and_type.css">
+<link rel="stylesheet" href="_shared.css">
+</head>
+<body>
+
+<header class="page-head">
+  <div class="crumb">Ara Money · Mockup · Utang &amp; Piutang</div>
+  <h1>Utang &amp; Piutang — Berisi (daftar per orang)</h1>
+  <div class="meta">
+    <span class="tag tag--ok">Didukung aplikasi</span>
+    <span class="tag tag--info">Data ilustrasi</span>
+  </div>
+  <div class="toolbar">
+    <button data-toggle-theme="light" aria-pressed="true">Light</button>
+    <button data-toggle-theme="dark" aria-pressed="false">Dark</button>
+    <button data-toggle-fontscale="100" aria-pressed="true">Font 100%</button>
+    <button data-toggle-fontscale="200" aria-pressed="false">Font 200%</button>
+    <button data-toggle-width="320" aria-pressed="true">320dp</button>
+    <button data-toggle-width="411" aria-pressed="false">411dp</button>
+  </div>
+  <p class="notes">
+    Kartu per orang: avatar inisial 48dp, nama, ringkasan "N catatan aktif • Total M transaksi",
+    nominal belum lunas, dan chevron. <b>Perbaikan desain:</b> kartu diberi
+    <code>Role</code> + <code>onClickLabel = "Lihat rincian utang"</code>, avatar diberi
+    deskripsi nama orang, dan chevron tidak lagi punya deskripsi sendiri.
+  </p>
+</header>
+
+<section class="frames">
+  <div class="frame-wrap">
+    <div class="frame-label" data-suffix="Utang Berisi">320dp · Utang Berisi</div>
+    <div class="frame" data-width="320" data-theme="light" data-fontscale="100" aria-label="Utang berisi lebar 320dp">
+      <div class="app">
+        <div class="screen-header">
+          <div class="grow"><div class="t-overline">Buku catatan</div><div class="t-screen-title">Utang &amp; Piutang</div></div>
+        </div>
+        <div class="scroll">
+          <div class="segmented" role="tablist" aria-label="Arah catatan">
+            <span class="seg__item" role="tab" aria-selected="true"><span class="seg__label">Piutang</span></span>
+            <span class="seg__item" role="tab" aria-selected="false"><span class="seg__label">Utang</span></span>
+          </div>
+
+          <section class="hero" style="min-height:150px;background:var(--hero-gradient)" aria-label="Total piutang belum lunas">
+            <span class="hero__petal" aria-hidden="true"></span>
+            <div class="t-label hero__label">Total piutang belum lunas</div>
+            <div class="t-hero-value money">Rp95.000</div>
+            <div class="hero__note t-body-sm">Ada 2 orang yang belum melunasi</div>
+          </section>
+
+          <div>
+            <div class="t-section" style="margin-bottom:var(--space-xs)">Teman yang berutang ke Kakak</div>
+            <div style="display:flex;flex-direction:column;gap:var(--space-sm)">
+              <button class="row" type="button" aria-label="Lihat rincian utang Nabila" style="text-align:left">
+                <span class="row__icon" aria-hidden="true">NA</span>
+                <span class="row__body"><span class="t-row-title clip-1">Nabila</span><span class="t-caption row__sub">2 catatan aktif • Total 3 transaksi</span></span>
+                <span class="row__trail"><span class="t-label money" style="color:var(--income)">Rp70.000</span><span aria-hidden="true" style="color:var(--text-muted)">›</span></span>
+              </button>
+              <button class="row" type="button" aria-label="Lihat rincian utang Raka" style="text-align:left">
+                <span class="row__icon" aria-hidden="true">RA</span>
+                <span class="row__body"><span class="t-row-title clip-1">Raka</span><span class="t-caption row__sub">1 catatan aktif • Total 1 transaksi</span></span>
+                <span class="row__trail"><span class="t-label money" style="color:var(--income)">Rp25.000</span><span aria-hidden="true" style="color:var(--text-muted)">›</span></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="watermark" aria-hidden="true">✨ hansara 🌸</div>
+          <div class="footer-space"></div>
+        </div>
+        <div class="fab-slot"><button class="fab" type="button" aria-label="Tambah catatan utang atau piutang">+</button></div>
+        <nav class="bottombar" aria-label="Navigasi bawah">
+          <span class="bottombar__item"><span class="dot"></span>Beranda</span>
+          <span class="bottombar__item"><span class="dot"></span>Laporan</span>
+          <span class="bottombar__item" aria-current="page"><span class="dot"></span>Utang</span>
+          <span class="bottombar__item"><span class="dot"></span>Pengaturan</span>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <div class="frame-wrap">
+    <div class="frame-label" data-suffix="Utang Berisi">411dp · Utang Berisi</div>
+    <div class="frame" data-width="411" data-theme="light" data-fontscale="100" aria-label="Utang berisi lebar 411dp">
+      <div class="app">
+        <div class="screen-header">
+          <div class="grow"><div class="t-overline">Buku catatan</div><div class="t-screen-title">Utang &amp; Piutang</div></div>
+        </div>
+        <div class="scroll">
+          <div class="segmented" role="tablist" aria-label="Arah catatan">
+            <span class="seg__item" role="tab" aria-selected="true"><span class="seg__label">Piutang</span></span>
+            <span class="seg__item" role="tab" aria-selected="false"><span class="seg__label">Utang</span></span>
+          </div>
+
+          <section class="hero" style="min-height:150px" aria-label="Total piutang belum lunas">
+            <span class="hero__petal" aria-hidden="true"></span>
+            <div class="t-label hero__label">Total piutang belum lunas</div>
+            <div class="t-hero-value money">Rp95.000</div>
+            <div class="hero__note t-body-sm">Ada 2 orang yang belum melunasi</div>
+          </section>
+
+          <div>
+            <div class="t-section" style="margin-bottom:var(--space-xs)">Teman yang berutang ke Kakak</div>
+            <div style="display:flex;flex-direction:column;gap:var(--space-sm)">
+              <button class="row" type="button" aria-label="Lihat rincian utang Nabila" style="text-align:left">
+                <span class="row__icon" aria-hidden="true">NA</span>
+                <span class="row__body"><span class="t-row-title clip-1">Nabila</span><span class="t-caption row__sub">2 catatan aktif • Total 3 transaksi</span></span>
+                <span class="row__trail"><span class="t-label money" style="color:var(--income)">Rp70.000</span><span aria-hidden="true" style="color:var(--text-muted)">›</span></span>
+              </button>
+              <button class="row" type="button" aria-label="Lihat rincian utang Raka" style="text-align:left">
+                <span class="row__icon" aria-hidden="true">RA</span>
+                <span class="row__body"><span class="t-row-title clip-1">Raka</span><span class="t-caption row__sub">1 catatan aktif • Total 1 transaksi</span></span>
+                <span class="row__trail"><span class="t-label money" style="color:var(--income)">Rp25.000</span><span aria-hidden="true" style="color:var(--text-muted)">›</span></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="watermark" aria-hidden="true">✨ hansara 🌸</div>
+          <div class="footer-space"></div>
+        </div>
+        <div class="fab-slot"><button class="fab" type="button" aria-label="Tambah catatan utang atau piutang">+</button></div>
+        <nav class="bottombar" aria-label="Navigasi bawah">
+          <span class="bottombar__item"><span class="dot"></span>Beranda</span>
+          <span class="bottombar__item"><span class="dot"></span>Laporan</span>
+          <span class="bottombar__item" aria-current="page"><span class="dot"></span>Utang</span>
+          <span class="bottombar__item"><span class="dot"></span>Pengaturan</span>
+        </nav>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="legend">
+  <b>Perilaku yang dipertahankan:</b> pengelompokan per orang (case-insensitive),
+  urutan (yang belum lunas dulu, lalu nominal terbesar, lalu tanggal terbaru),
+  serta tab Piutang/Utang. Tidak ada perubahan logika data.
+</footer>
+
+<script src="_shared.js"></script>
+</body>
+</html>

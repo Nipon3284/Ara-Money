@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Utang &amp; Piutang — Sheet Detail · Ara Money Wireframe</title>
+<link rel="stylesheet" href="../design-systems/ara-money/tokens/colors_and_type.css">
+<link rel="stylesheet" href="_shared.css">
+</head>
+<body>
+
+<header class="page-head">
+  <div class="crumb">Ara Money · Mockup · Utang &amp; Piutang</div>
+  <h1>Utang &amp; Piutang — Sheet detail per orang (riwayat panjang)</h1>
+  <div class="meta">
+    <span class="tag tag--ok">Didukung aplikasi</span>
+    <span class="tag tag--plan">Struktur daftar: perbaikan V1</span>
+    <span class="tag tag--info">Data ilustrasi</span>
+  </div>
+  <div class="toolbar">
+    <button data-toggle-theme="light" aria-pressed="true">Light</button>
+    <button data-toggle-theme="dark" aria-pressed="false">Dark</button>
+    <button data-toggle-fontscale="100" aria-pressed="true">Font 100%</button>
+    <button data-toggle-fontscale="200" aria-pressed="false">Font 200%</button>
+    <button data-toggle-width="320" aria-pressed="true">320dp</button>
+    <button data-toggle-width="411" aria-pressed="false">411dp</button>
+  </div>
+  <p class="notes">
+    Isi sheet: judul "Dihutangi oleh …", kartu Total Belum Lunas, tombol "Catat Baru",
+    lalu <b>seksi Aktif</b> dan <b>seksi Lunas</b> (bisa dilipat).
+    <b>Perbaikan desain penting:</b> daftar sub-catatan kini memakai
+    <code>LazyColumn</code> + <code>key</code> — pada kode saat ini masih
+    <code>forEach</code> di dalam <code>Column.verticalScroll</code>
+    (<code>SplitBillScreen.kt:679-687</code>) sehingga seluruh item dikomposisikan
+    sekaligus dan berpotensi lag pada riwayat panjang. Tombol "Tandai Lunas"
+    dinaikkan ke 48dp. <b>Aturan pelunasan tidak diubah.</b>
+  </p>
+</header>
+
+<section class="frames">
+  <div class="frame-wrap">
+    <div class="frame-label" data-suffix="Sheet Detail">320dp · Sheet Detail</div>
+    <div class="frame" data-width="320" data-theme="light" data-fontscale="100" aria-label="Sheet detail utang lebar 320dp">
+      <div class="app">
+        <div class="screen-header">
+          <div class="grow"><div class="t-overline">Buku catatan</div><div class="t-screen-title">Utang &amp; Piutang</div></div>
+        </div>
+        <div class="scroll" style="padding-bottom:var(--space-xs)">
+          <div class="segmented" role="tablist" aria-label="Arah catatan">
+            <span class="seg__item" role="tab" aria-selected="true"><span class="seg__label">Piutang</span></span>
+            <span class="seg__item" role="tab" aria-selected="false"><span class="seg__label">Utang</span></span>
+          </div>
+          <div class="row"><span class="row__icon" aria-hidden="true">NA</span><span class="row__body"><span class="t-row-title">Nabila</span><span class="t-caption row__sub">2 catatan aktif • Total 3 transaksi</span></span><span class="row__trail"><span class="t-label money">Rp70.000</span></span></div>
+          <div class="row"><span class="row__icon" aria-hidden="true">RA</span><span class="row__body"><span class="t-row-title">Raka</span><span class="t-caption row__sub">1 catatan aktif</span></span><span class="row__trail"><span class="t-label money">Rp25.000</span></span></div>
+        </div>
+
+        <div class="scrim">
+          <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+            <span class="sheet__grip" aria-hidden="true"></span>
+            <div class="card__head">
+              <div style="min-width:0">
+                <div class="t-row-title" id="sheet-title">Dihutangi oleh Nabila</div>
+                <div class="t-caption" style="color:var(--text-muted)">Piutang • 3 catatan</div>
+              </div>
+              <button class="icon-btn" type="button" aria-label="Tutup">✕</button>
+            </div>
+
+            <section class="card card--thin">
+              <div class="card__head"><span class="t-label">Total Belum Lunas</span><span class="t-row-title money" style="color:var(--income)">Rp70.000</span></div>
+              <button class="btn btn--primary btn--block" type="button">Catat Baru</button>
+            </section>
+
+            <div class="t-section">Aktif (2)</div>
+            <div class="row">
+              <span class="row__icon" aria-hidden="true">Bb</span>
+              <span class="row__body"><span class="t-row-title clip-1">makan siang bareng</span><span class="t-caption row__sub">10 Okt 2026</span></span>
+              <span class="row__trail"><span class="t-label money">Rp45.000</span><span class="icon-btn" aria-hidden="true">✎</span><span class="icon-btn" aria-hidden="true">🗑</span></span>
+            </div>
+            <button class="btn btn--outline btn--block" type="button">Tandai Lunas</button>
+            <div class="row">
+              <span class="row__icon" aria-hidden="true">Oj</span>
+              <span class="row__body"><span class="t-row-title clip-1">ojol bareng</span><span class="t-caption row__sub">8 Okt 2026</span></span>
+              <span class="row__trail"><span class="t-label money">Rp25.000</span><span class="icon-btn" aria-hidden="true">✎</span><span class="icon-btn" aria-hidden="true">🗑</span></span>
+            </div>
+            <button class="btn btn--outline btn--block" type="button">Tandai Lunas</button>
+
+            <div class="t-section">Lunas (1)</div>
+            <div class="row">
+              <span class="row__icon" aria-hidden="true">Bb</span>
+              <span class="row__body"><span class="t-row-title clip-1">boba bareng</span><span class="t-caption row__sub">2 Okt 2026 • Lunas 5 Okt 2026</span></span>
+              <span class="row__trail"><span class="badge badge--safe">Lunas</span><span class="icon-btn" aria-hidden="true">🗑</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="frame-wrap">
+    <div class="frame-label" data-suffix="Sheet Detail">411dp · Sheet Detail</div>
+    <div class="frame" data-width="411" data-theme="light" data-fontscale="100" aria-label="Sheet detail utang lebar 411dp">
+      <div class="app">
+        <div class="screen-header">
+          <div class="grow"><div class="t-overline">Buku catatan</div><div class="t-screen-title">Utang &amp; Piutang</div></div>
+        </div>
+        <div class="scroll" style="padding-bottom:var(--space-xs)">
+          <div class="segmented" role="tablist" aria-label="Arah catatan">
+            <span class="seg__item" role="tab" aria-selected="true"><span class="seg__label">Piutang</span></span>
+            <span class="seg__item" role="tab" aria-selected="false"><span class="seg__label">Utang</span></span>
+          </div>
+          <div class="row"><span class="row__icon" aria-hidden="true">NA</span><span class="row__body"><span class="t-row-title">Nabila</span><span class="t-caption row__sub">2 catatan aktif • Total 3 transaksi</span></span><span class="row__trail"><span class="t-label money">Rp70.000</span></span></div>
+          <div class="row"><span class="row__icon" aria-hidden="true">RA</span><span class="row__body"><span class="t-row-title">Raka</span><span class="t-caption row__sub">1 catatan aktif</span></span><span class="row__trail"><span class="t-label money">Rp25.000</span></span></div>
+        </div>
+
+        <div class="scrim">
+          <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title2">
+            <span class="sheet__grip" aria-hidden="true"></span>
+            <div class="card__head">
+              <div style="min-width:0">
+                <div class="t-row-title" id="sheet-title2">Dihutangi oleh Nabila</div>
+                <div class="t-caption" style="color:var(--text-muted)">Piutang • 3 catatan</div>
+              </div>
+              <button class="icon-btn" type="button" aria-label="Tutup">✕</button>
+            </div>
+
+            <section class="card card--thin">
+              <div class="card__head"><span class="t-label">Total Belum Lunas</span><span class="t-row-title money" style="color:var(--income)">Rp70.000</span></div>
+              <button class="btn btn--primary btn--block" type="button">Catat Baru</button>
+            </section>
+
+            <div class="t-section">Aktif (2)</div>
+            <div class="row">
+              <span class="row__icon" aria-hidden="true">Bb</span>
+              <span class="row__body"><span class="t-row-title clip-1">makan siang bareng</span><span class="t-caption row__sub">10 Okt 2026</span></span>
+              <span class="row__trail"><span class="t-label money">Rp45.000</span><span class="icon-btn" aria-hidden="true">✎</span><span class="icon-btn" aria-hidden="true">🗑</span></span>
+            </div>
+            <button class="btn btn--outline btn--block" type="button">Tandai Lunas</button>
+            <div class="row">
+              <span class="row__icon" aria-hidden="true">Oj</span>
+              <span class="row__body"><span class="t-row-title clip-1">ojol bareng</span><span class="t-caption row__sub">8 Okt 2026</span></span>
+              <span class="row__trail"><span class="t-label money">Rp25.000</span><span class="icon-btn" aria-hidden="true">✎</span><span class="icon-btn" aria-hidden="true">🗑</span></span>
+            </div>
+            <button class="btn btn--outline btn--block" type="button">Tandai Lunas</button>
+
+            <div class="t-section">Lunas (1)</div>
+            <div class="row">
+              <span class="row__icon" aria-hidden="true">Bb</span>
+              <span class="row__body"><span class="t-row-title clip-1">boba bareng</span><span class="t-caption row__sub">2 Okt 2026 • Lunas 5 Okt 2026</span></span>
+              <span class="row__trail"><span class="badge badge--safe">Lunas</span><span class="icon-btn" aria-hidden="true">🗑</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="legend">
+  <b>Batas:</b> perubahan <code>forEach</code> → <code>LazyColumn</code> di sheet detail
+  adalah perubahan susunan composable (V1/V2), <b>bukan</b> perubahan data. Aksi
+  "Tandai Lunas", "Ubah", dan "Hapus" tetap memanggil fungsi ViewModel yang sama.
+</footer>
+
+<script src="_shared.js"></script>
+</body>
+</html>

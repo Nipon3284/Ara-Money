@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beranda — Kosong karena Filter · Ara Money Wireframe</title>
+<link rel="stylesheet" href="../design-systems/ara-money/tokens/colors_and_type.css">
+<link rel="stylesheet" href="_shared.css">
+</head>
+<body>
+
+<header class="page-head">
+  <div class="crumb">Ara Money · Mockup · Beranda</div>
+  <h1>Beranda — Kosong karena filter kategori</h1>
+  <div class="meta">
+    <span class="tag tag--ok">Didukung aplikasi · selectedCategoryId</span>
+    <span class="tag tag--info">Data ilustrasi</span>
+  </div>
+  <div class="toolbar">
+    <button data-toggle-theme="light" aria-pressed="true">Light</button>
+    <button data-toggle-theme="dark" aria-pressed="false">Dark</button>
+    <button data-toggle-fontscale="100" aria-pressed="true">Font 100%</button>
+    <button data-toggle-fontscale="200" aria-pressed="false">Font 200%</button>
+    <button data-toggle-width="320" aria-pressed="true">320dp</button>
+    <button data-toggle-width="411" aria-pressed="false">411dp</button>
+  </div>
+  <p class="notes">
+    Varian empty state dengan petunjuk "pilih Semua". Chip filter memakai
+    <code>CategoryChip</code> (48dp, <code>Role.RadioButton</code>, animasi scale 1.05).
+    Salinan dari <code>HomeScreen.kt:409-413</code>.
+  </p>
+</header>
+
+<section class="frames">
+  <div class="frame-wrap">
+    <div class="frame-label" data-suffix="Filter Kosong">320dp · Filter Kosong</div>
+    <div class="frame" data-width="320" data-theme="light" data-fontscale="100" aria-label="Beranda kosong karena filter lebar 320dp">
+      <div class="app">
+        <div class="screen-header">
+          <div class="grow">
+            <div class="t-overline">Halo, semangat hari ini!</div>
+            <div class="t-screen-title">Nabila</div>
+          </div>
+          <div class="avatar" aria-hidden="true">N</div>
+        </div>
+        <div class="scroll">
+          <section class="hero" style="min-height:200px">
+            <span class="hero__petal" aria-hidden="true"></span>
+            <span class="hero__chip t-caption"><span aria-hidden="true">●</span> Aman</span>
+            <div class="t-label hero__label">Jatah Jajan Hari Ini</div>
+            <div class="t-hero-value money">Rp12.500</div>
+            <div class="hero__metrics">
+              <div class="hero__metric"><div class="t-caption hero__label">Rata-rata / hari</div><div class="t-caption v money">Rp35.000</div></div>
+              <div class="hero__metric"><div class="t-caption hero__label">Daya Tahan Saldo</div><div class="t-caption v">7 hari</div></div>
+            </div>
+            <div class="hero__footer t-caption"><span>Total Saldo: <b class="money">Rp250.000</b></span><span>Target: <b class="money">Rp30.000</b>/hari</span></div>
+          </section>
+
+          <section>
+            <div class="t-section" style="margin-bottom:var(--space-xs)">Filter Kategori</div>
+            <div class="chips" role="radiogroup" aria-label="Filter kategori">
+              <span class="chip" role="radio" aria-checked="false" tabindex="0">Semua</span>
+              <span class="chip" role="radio" aria-checked="true" tabindex="0">Kopi &amp; Boba</span>
+              <span class="chip" role="radio" aria-checked="false" tabindex="0">Makan Cantik</span>
+            </div>
+          </section>
+
+          <section class="empty">
+            <span class="empty__art" aria-hidden="true">＋</span>
+            <div class="t-section">Tidak ada transaksi kategori ini hari ini</div>
+            <div class="t-body-sm" style="color:var(--text-muted)">Pilih "Semua" atau kategori lain untuk melihat transaksi lainnya.</div>
+            <button class="btn btn--ghost" type="button">Lihat riwayat di Laporan</button>
+          </section>
+
+          <div class="watermark" aria-hidden="true">✨ hansara 🌸</div>
+          <div class="footer-space"></div>
+        </div>
+        <div class="fab-slot"><button class="fab" type="button" aria-label="Tambah transaksi baru">+</button></div>
+        <nav class="bottombar" aria-label="Navigasi bawah">
+          <span class="bottombar__item" aria-current="page"><span class="dot"></span>Beranda</span>
+          <span class="bottombar__item"><span class="dot"></span>Laporan</span>
+          <span class="bottombar__item"><span class="dot"></span>Utang</span>
+          <span class="bottombar__item"><span class="dot"></span>Pengaturan</span>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <div class="frame-wrap">
+    <div class="frame-label" data-suffix="Filter Kosong">411dp · Filter Kosong</div>
+    <div class="frame" data-width="411" data-theme="light" data-fontscale="100" aria-label="Beranda kosong karena filter lebar 411dp">
+      <div class="app">
+        <div class="screen-header">
+          <div class="grow">
+            <div class="t-overline">Halo, semangat hari ini!</div>
+            <div class="t-screen-title">Nabila</div>
+          </div>
+          <div class="avatar" aria-hidden="true">N</div>
+        </div>
+        <div class="scroll">
+          <section class="hero" style="min-height:200px">
+            <span class="hero__petal" aria-hidden="true"></span>
+            <span class="hero__chip t-caption"><span aria-hidden="true">●</span> Aman</span>
+            <div class="t-label hero__label">Jatah Jajan Hari Ini</div>
+            <div class="t-hero-value money">Rp12.500</div>
+            <div class="hero__metrics">
+              <div class="hero__metric"><div class="t-caption hero__label">Rata-rata / hari</div><div class="t-caption v money">Rp35.000</div></div>
+              <div class="hero__metric"><div class="t-caption hero__label">Daya Tahan Saldo</div><div class="t-caption v">7 hari</div></div>
+            </div>
+            <div class="hero__footer t-caption"><span>Total Saldo: <b class="money">Rp250.000</b></span><span>Target: <b class="money">Rp30.000</b>/hari</span></div>
+          </section>
+
+          <section>
+            <div class="t-section" style="margin-bottom:var(--space-xs)">Filter Kategori</div>
+            <div class="chips" role="radiogroup" aria-label="Filter kategori">
+              <span class="chip" role="radio" aria-checked="false" tabindex="0">Semua</span>
+              <span class="chip" role="radio" aria-checked="true" tabindex="0">Kopi &amp; Boba</span>
+              <span class="chip" role="radio" aria-checked="false" tabindex="0">Makan Cantik</span>
+            </div>
+          </section>
+
+          <section class="empty">
+            <span class="empty__art" aria-hidden="true">＋</span>
+            <div class="t-section">Tidak ada transaksi kategori ini hari ini</div>
+            <div class="t-body-sm" style="color:var(--text-muted)">Pilih "Semua" atau kategori lain untuk melihat transaksi lainnya.</div>
+            <button class="btn btn--ghost" type="button">Lihat riwayat di Laporan</button>
+          </section>
+
+          <div class="watermark" aria-hidden="true">✨ hansara 🌸</div>
+          <div class="footer-space"></div>
+        </div>
+        <div class="fab-slot"><button class="fab" type="button" aria-label="Tambah transaksi baru">+</button></div>
+        <nav class="bottombar" aria-label="Navigasi bawah">
+          <span class="bottombar__item" aria-current="page"><span class="dot"></span>Beranda</span>
+          <span class="bottombar__item"><span class="dot"></span>Laporan</span>
+          <span class="bottombar__item"><span class="dot"></span>Utang</span>
+          <span class="bottombar__item"><span class="dot"></span>Pengaturan</span>
+        </nav>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="legend">
+  <b>Perbaikan desain yang diusulkan (V1):</b> satu slot ringkasan harian selalu tampil
+  (2 sel, placeholder "—") sehingga perubahan kondisi kosong↔berisi tidak mengubah
+  tinggi konten. Tidak ada perubahan data — hanya susunan composable.
+</footer>
+
+<script src="_shared.js"></script>
+</body>
+</html>

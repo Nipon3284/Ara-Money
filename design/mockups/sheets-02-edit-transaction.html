@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sheet — Ubah Transaksi · Ara Money Wireframe</title>
+<link rel="stylesheet" href="../design-systems/ara-money/tokens/colors_and_type.css">
+<link rel="stylesheet" href="_shared.css">
+</head>
+<body>
+
+<header class="page-head">
+  <div class="crumb">Ara Money · Mockup · Sheet transaksi</div>
+  <h1>Sheet — Ubah Transaksi</h1>
+  <div class="meta">
+    <span class="tag tag--ok">Didukung aplikasi · EditTransactionSheet</span>
+    <span class="tag tag--info">Data ilustrasi</span>
+  </div>
+  <div class="toolbar">
+    <button data-toggle-theme="light" aria-pressed="true">Light</button>
+    <button data-toggle-theme="dark" aria-pressed="false">Dark</button>
+    <button data-toggle-fontscale="100" aria-pressed="true">Font 100%</button>
+    <button data-toggle-fontscale="200" aria-pressed="false">Font 200%</button>
+    <button data-toggle-width="320" aria-pressed="true">320dp</button>
+    <button data-toggle-width="411" aria-pressed="false">411dp</button>
+  </div>
+  <p class="notes">
+    Sheet Ubah memakai komponen form yang sama dengan Tambah (numepad, kategori,
+    tanggal, catatan). Perbedaannya: header memuat "Dicatat pada …", banner peringatan
+    untuk transaksi &gt; 24 jam, dan footer bertombol Hapus + Simpan (masing-masing 52dp).
+  </p>
+</header>
+
+<section class="frames">
+  <div class="frame-wrap">
+    <div class="frame-label" data-suffix="Sheet Ubah">320dp · Sheet Ubah</div>
+    <div class="frame" data-width="320" data-theme="light" data-fontscale="100" aria-label="Sheet ubah transaksi lebar 320dp">
+      <div class="app">
+        <div class="screen-header">
+          <div class="grow"><div class="t-overline">Buku catatan</div><div class="t-screen-title">Utang &amp; Piutang</div></div>
+        </div>
+        <div class="scroll" style="padding-bottom:var(--space-xs)">
+          <div class="segmented" role="tablist" aria-label="Arah catatan">
+            <span class="seg__item" role="tab" aria-selected="true"><span class="seg__label">Piutang</span></span>
+            <span class="seg__item" role="tab" aria-selected="false"><span class="seg__label">Utang</span></span>
+          </div>
+          <div class="row"><span class="row__icon" aria-hidden="true">NA</span><span class="row__body"><span class="t-row-title">Nabila</span><span class="t-caption row__sub">2 catatan aktif</span></span><span class="row__trail"><span class="t-label money">Rp70.000</span></span></div>
+        </div>
+
+        <div class="scrim">
+          <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="edit-t">
+            <div class="card__head">
+              <div style="min-width:0">
+                <div class="t-row-title" id="edit-t">Ubah Transaksi</div>
+                <div class="t-caption" style="color:var(--text-muted)">Dicatat pada 10 Okt 2026, 09:15</div>
+              </div>
+              <button class="icon-btn" type="button" aria-label="Tutup">✕</button>
+            </div>
+
+            <div class="banner banner--warning">
+              <span aria-hidden="true">!</span>
+              <span class="t-body-sm">Transaksi ini dicatat lebih dari 24 jam lalu. Perubahan akan memengaruhi riwayat saldo.</span>
+            </div>
+
+            <div class="segmented" role="tablist" aria-label="Jenis transaksi">
+              <span class="seg__item" role="tab" aria-selected="true"><span class="seg__label">Pengeluaran</span></span>
+              <span class="seg__item" role="tab" aria-selected="false"><span class="seg__label">Pemasukan</span></span>
+            </div>
+
+            <div class="amount-display">
+              <span class="t-caption" style="color:var(--text-muted)">Nominal pengeluaran</span>
+              <span class="v money" style="color:var(--expense)">Rp45.000</span>
+            </div>
+
+            <div>
+              <div class="t-label" style="margin-bottom:var(--space-xs)">Kategori</div>
+              <div class="chips" role="radiogroup" aria-label="Pilih kategori">
+                <button class="chip" type="button" role="radio" aria-checked="true">Makan Cantik</button>
+                <button class="chip" type="button" role="radio" aria-checked="false">Kopi &amp; Boba</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="t-label" style="margin-bottom:var(--space-xs)">Tanggal</div>
+              <div class="chips" role="radiogroup" aria-label="Pilih tanggal">
+                <button class="chip" type="button" role="radio" aria-checked="false">Hari ini</button>
+                <button class="chip" type="button" role="radio" aria-checked="false">Kemarin</button>
+                <button class="chip" type="button" role="radio" aria-checked="true">8 Okt 2026</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="field__label">Catatan (opsional)</span>
+              <span class="field__box"><input type="text" value="makan siang bareng" aria-label="Catatan transaksi"></span>
+              <span class="field__hint">19/80 karakter</span>
+            </div>
+
+            <div class="numpad" role="group" aria-label="Papan angka">
+              <div class="numpad__row"><button class="numpad__key" type="button" aria-label="Angka 1">1</button><button class="numpad__key" type="button" aria-label="Angka 2">2</button><button class="numpad__key" type="button" aria-label="Angka 3">3</button></div>
+              <div class="numpad__row"><button class="numpad__key" type="button" aria-label="Angka 4">4</button><button class="numpad__key" type="button" aria-label="Angka 5">5</button><button class="numpad__key" type="button" aria-label="Angka 6">6</button></div>
+              <div class="numpad__row"><button class="numpad__key" type="button" aria-label="Angka 7">7</button><button class="numpad__key" type="button" aria-label="Angka 8">8</button><button class="numpad__key" type="button" aria-label="Angka 9">9</button></div>
+              <div class="numpad__row"><button class="numpad__key" type="button" aria-label="Tiga nol">000</button><button class="numpad__key" type="button" aria-label="Angka 0">0</button><button class="numpad__key" type="button" aria-label="Hapus angka terakhir. Tekan lama untuk mengosongkan">DEL</button></div>
+            </div>
+
+            <div class="btn-row">
+              <button class="btn btn--outline" type="button" style="color:var(--danger);border-color:var(--danger)">Hapus</button>
+              <button class="btn btn--primary" type="button">Simpan</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="frame-wrap">
+    <div class="frame-label" data-suffix="Sheet Ubah">411dp · Sheet Ubah</div>
+    <div class="frame" data-width="411" data-theme="light" data-fontscale="100" aria-label="Sheet ubah transaksi lebar 411dp">
+      <div class="app">
+        <div class="screen-header">
+          <div class="grow"><div class="t-overline">Buku catatan</div><div class="t-screen-title">Utang &amp; Piutang</div></div>
+        </div>
+        <div class="scroll" style="padding-bottom:var(--space-xs)">
+          <div class="segmented" role="tablist" aria-label="Arah catatan">
+            <span class="seg__item" role="tab" aria-selected="true"><span class="seg__label">Piutang</span></span>
+            <span class="seg__item" role="tab" aria-selected="false"><span class="seg__label">Utang</span></span>
+          </div>
+          <div class="row"><span class="row__icon" aria-hidden="true">NA</span><span class="row__body"><span class="t-row-title">Nabila</span><span class="t-caption row__sub">2 catatan aktif</span></span><span class="row__trail"><span class="t-label money">Rp70.000</span></span></div>
+        </div>
+
+        <div class="scrim">
+          <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="edit-t2">
+            <div class="card__head">
+              <div style="min-width:0">
+                <div class="t-row-title" id="edit-t2">Ubah Transaksi</div>
+                <div class="t-caption" style="color:var(--text-muted)">Dicatat pada 10 Okt 2026, 09:15</div>
+              </div>
+              <button class="icon-btn" type="button" aria-label="Tutup">✕</button>
+            </div>
+
+            <div class="banner banner--warning">
+              <span aria-hidden="true">!</span>
+              <span class="t-body-sm">Transaksi ini dicatat lebih dari 24 jam lalu. Perubahan akan memengaruhi riwayat saldo.</span>
+            </div>
+
+            <div class="segmented" role="tablist" aria-label="Jenis transaksi">
+              <span class="seg__item" role="tab" aria-selected="true"><span class="seg__label">Pengeluaran</span></span>
+              <span class="seg__item" role="tab" aria-selected="false"><span class="seg__label">Pemasukan</span></span>
+            </div>
+
+            <div class="amount-display">
+              <span class="t-caption" style="color:var(--text-muted)">Nominal pengeluaran</span>
+              <span class="v money" style="color:var(--expense)">Rp45.000</span>
+            </div>
+
+            <div>
+              <div class="t-label" style="margin-bottom:var(--space-xs)">Kategori</div>
+              <div class="chips" role="radiogroup" aria-label="Pilih kategori">
+                <button class="chip" type="button" role="radio" aria-checked="true">Makan Cantik</button>
+                <button class="chip" type="button" role="radio" aria-checked="false">Kopi &amp; Boba</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="t-label" style="margin-bottom:var(--space-xs)">Tanggal</div>
+              <div class="chips" role="radiogroup" aria-label="Pilih tanggal">
+                <button class="chip" type="button" role="radio" aria-checked="false">Hari ini</button>
+                <button class="chip" type="button" role="radio" aria-checked="false">Kemarin</button>
+                <button class="chip" type="button" role="radio" aria-checked="true">8 Okt 2026</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="field__label">Catatan (opsional)</span>
+              <span class="field__box"><input type="text" value="makan siang bareng" aria-label="Catatan transaksi"></span>
+              <span class="field__hint">19/80 karakter</span>
+            </div>
+
+            <div class="numpad" role="group" aria-label="Papan angka">
+              <div class="numpad__row"><button class="numpad__key" type="button" aria-label="Angka 1">1</button><button class="numpad__key" type="button" aria-label="Angka 2">2</button><button class="numpad__key" type="button" aria-label="Angka 3">3</button></div>
+              <div class="numpad__row"><button class="numpad__key" type="button" aria-label="Angka 4">4</button><button class="numpad__key" type="button" aria-label="Angka 5">5</button><button class="numpad__key" type="button" aria-label="Angka 6">6</button></div>
+              <div class="numpad__row"><button class="numpad__key" type="button" aria-label="Angka 7">7</button><button class="numpad__key" type="button" aria-label="Angka 8">8</button><button class="numpad__key" type="button" aria-label="Angka 9">9</button></div>
+              <div class="numpad__row"><button class="numpad__key" type="button" aria-label="Tiga nol">000</button><button class="numpad__key" type="button" aria-label="Angka 0">0</button><button class="numpad__key" type="button" aria-label="Hapus angka terakhir. Tekan lama untuk mengosongkan">DEL</button></div>
+            </div>
+
+            <div class="btn-row">
+              <button class="btn btn--outline" type="button" style="color:var(--danger);border-color:var(--danger)">Hapus</button>
+              <button class="btn btn--primary" type="button">Simpan</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="legend">
+  <b>Catatan perilaku (tidak diubah):</b> mengubah tanggal mempertahankan jam asli
+  (tidak melewati waktu sekarang bila dipindah ke hari ini); jika kategori tidak cocok
+  dengan jenis baru, kategori pertama yang cocok dipilih otomatis; validasi memakai
+  <code>AddTransactionUseCase.validate()</code> yang sama dengan form tambah.
+</footer>
+
+<script src="_shared.js"></script>
+</body>
+</html>

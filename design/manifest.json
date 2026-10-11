@@ -1,0 +1,78 @@
+{
+    "generated":  "2026-10-11T00:28:54Z",
+    "sections":  [
+                     {
+                         "label":  "Mockups",
+                         "groups":  [
+                    { "slug": "Beranda", "files": [
+        { "path": "mockups/home-01-loading.html", "label": "home-01-loading" },
+        { "path": "mockups/home-02-empty.html", "label": "home-02-empty" },
+        { "path": "mockups/home-03-filter-empty.html", "label": "home-03-filter-empty" },
+        { "path": "mockups/home-04-filled.html", "label": "home-04-filled" },
+        { "path": "mockups/home-05-dialogs.html", "label": "home-05-dialogs" },
+        { "path": "mockups/home-06-error-planned.html", "label": "home-06-error-planned" }
+                    ] },
+                    { "slug": "Laporan", "files": [
+        { "path": "mockups/report-01-loading.html", "label": "report-01-loading" },
+        { "path": "mockups/report-02-empty.html", "label": "report-02-empty" },
+        { "path": "mockups/report-03-filter-empty.html", "label": "report-03-filter-empty" },
+        { "path": "mockups/report-04-ringkasan.html", "label": "report-04-ringkasan" },
+        { "path": "mockups/report-05-kategori.html", "label": "report-05-kategori" },
+        { "path": "mockups/report-06-transaksi.html", "label": "report-06-transaksi" },
+        { "path": "mockups/report-07-load-more.html", "label": "report-07-load-more" },
+        { "path": "mockups/report-08-error-planned.html", "label": "report-08-error-planned" }
+                    ] },
+                    { "slug": "Utang & Piutang", "files": [
+        { "path": "mockups/splitbill-01-loading.html", "label": "splitbill-01-loading" },
+        { "path": "mockups/splitbill-02-empty.html", "label": "splitbill-02-empty" },
+        { "path": "mockups/splitbill-03-filled.html", "label": "splitbill-03-filled" },
+        { "path": "mockups/splitbill-04-detail-sheet.html", "label": "splitbill-04-detail-sheet" },
+        { "path": "mockups/splitbill-05-settle-dialog.html", "label": "splitbill-05-settle-dialog" },
+        { "path": "mockups/splitbill-06-error-planned.html", "label": "splitbill-06-error-planned" }
+                    ] },
+                    { "slug": "Pengaturan", "files": [
+        { "path": "mockups/settings-01-filled.html", "label": "settings-01-filled" },
+        { "path": "mockups/settings-02-backup-running.html", "label": "settings-02-backup-running" },
+        { "path": "mockups/settings-03-restore-confirm.html", "label": "settings-03-restore-confirm" },
+        { "path": "mockups/settings-04-dialogs.html", "label": "settings-04-dialogs" }
+                    ] },
+                    { "slug": "Kelola Kategori", "files": [
+        { "path": "mockups/categories-01-empty.html", "label": "categories-01-empty" },
+        { "path": "mockups/categories-02-filled.html", "label": "categories-02-filled" },
+        { "path": "mockups/categories-03-form-dialog.html", "label": "categories-03-form-dialog" },
+        { "path": "mockups/categories-04-delete-dialog.html", "label": "categories-04-delete-dialog" }
+                    ] },
+                    { "slug": "Sheet Transaksi", "files": [
+        { "path": "mockups/sheets-01-add-transaction.html", "label": "sheets-01-add-transaction" },
+        { "path": "mockups/sheets-02-edit-transaction.html", "label": "sheets-02-edit-transaction" },
+        { "path": "mockups/sheets-03-error-banner.html", "label": "sheets-03-error-banner" }
+                    ] },
+                    { "slug": "Dokumentasi & Aset", "files": [
+        { "path": "mockups/matrix.md", "label": "matrix" },
+        { "path": "mockups/_shared.css", "label": "_shared.css" },
+        { "path": "mockups/_shared.js", "label": "_shared.js" }
+                    ] }
+                                     ],
+                         "id":  "mockups"
+                     },
+                     {
+                         "label":  "Design Systems",
+                         "groups":  [
+                                        {
+                                            "slug":  "ara-money",
+                                            "files":  [
+                                                          { "path": "design-systems/ara-money/components.md", "label": "components.md" },
+                                                          { "path": "design-systems/ara-money/patterns/status.md", "label": "status.md" },
+                                                          { "path": "design-systems/ara-money/README.md", "label": "README.md" },
+                                                          { "path": "design-systems/ara-money/rules/a11y.md", "label": "a11y.md" },
+                                                          { "path": "design-systems/ara-money/rules/tokens.md", "label": "tokens.md" },
+                                                          { "path": "design-systems/ara-money/decisions.md", "label": "decisions.md" },
+                                                          { "path": "design-systems/ara-money/GUIDELINES.md", "label": "GUIDELINES.md" },
+                                                          { "path": "design-systems/ara-money/tokens/colors_and_type.css", "label": "colors_and_type.css" }
+                                                      ]
+                                        }
+                                    ],
+                         "id":  "design-systems"
+                     }
+                 ]
+}

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kelola Kategori — Dialog Form · Ara Money Wireframe</title>
+<link rel="stylesheet" href="../design-systems/ara-money/tokens/colors_and_type.css">
+<link rel="stylesheet" href="_shared.css">
+</head>
+<body>
+
+<header class="page-head">
+  <div class="crumb">Ara Money · Mockup · Kelola Kategori</div>
+  <h1>Kelola Kategori — Dialog form (tambah / ubah kategori)</h1>
+  <div class="meta">
+    <span class="tag tag--ok">Didukung aplikasi</span>
+    <span class="tag tag--plan">Target sentuh &amp; peran: perbaikan V1</span>
+    <span class="tag tag--info">Data ilustrasi</span>
+  </div>
+  <div class="toolbar">
+    <button data-toggle-theme="light" aria-pressed="true">Light</button>
+    <button data-toggle-theme="dark" aria-pressed="false">Dark</button>
+    <button data-toggle-fontscale="100" aria-pressed="true">Font 100%</button>
+    <button data-toggle-fontscale="200" aria-pressed="false">Font 200%</button>
+    <button data-toggle-width="320" aria-pressed="true">320dp</button>
+    <button data-toggle-width="411" aria-pressed="false">411dp</button>
+  </div>
+  <p class="notes">
+    Isi dialog: pratinjau 60dp, nama kategori, toggle jenis, pemilih warna (8 swatch),
+    grid ikon 5 kolom (23 pilihan), lalu tombol Simpan/Batal.
+    <b>Perbaikan V1 yang dicatat:</b> swatch warna 44dp → 48dp dan sel ikon 42dp → 48dp;
+    sel ikon diberi <code>Role.RadioButton</code> + status terpilih (saat ini memakai
+    <code>clickable</code> biasa sehingga TalkBack tidak menyebut "terpilih");
+    deskripsi swatch memakai nama warna, bukan "Warna 3".
+  </p>
+</header>
+
+<section class="frames">
+  <div class="frame-wrap">
+    <div class="frame-label" data-suffix="Dialog Form Kategori">320dp · Dialog Form Kategori</div>
+    <div class="frame" data-width="320" data-theme="light" data-fontscale="100" aria-label="Dialog form kategori lebar 320dp">
+      <div class="app">
+        <div class="screen-header">
+          <button class="icon-btn" type="button" aria-label="Kembali">←</button>
+          <div class="grow"><div class="t-overline">Pengaturan</div><div class="t-screen-title">Kategori</div></div>
+          <button class="icon-btn" type="button" aria-label="Tambah kategori">+</button>
+        </div>
+        <div class="scroll" style="padding-bottom:var(--space-xs)">
+          <div class="row">
+            <span class="row__icon" aria-hidden="true">La</span>
+            <span class="row__body"><span class="t-row-title clip-1">Laundry</span><span class="t-caption row__sub">Pengeluaran • kustom</span></span>
+            <span class="row__trail"><span class="icon-btn" aria-label="Ubah kategori Laundry">✎</span></span>
+          </div>
+        </div>
+
+        <div class="scrim scrim--center">
+          <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="form-t">
+            <div class="t-hero-title" id="form-t" style="text-align:center">Tambah Kategori</div>
+
+            <div class="center-block">
+              <span class="row__icon" style="width:60px;height:60px;font-size:24px" aria-hidden="true">La</span>
+            </div>
+
+            <div class="field">
+              <span class="field__label">Nama Kategori</span>
+              <span class="field__box"><input type="text" value="Laundry" aria-label="Nama kategori"></span>
+              <span class="field__hint">Contoh: Laundry / Gym / Tabungan</span>
+            </div>
+
+            <div class="segmented" role="tablist" aria-label="Jenis kategori">
+              <span class="seg__item" role="tab" aria-selected="true"><span class="seg__label">Pengeluaran</span></span>
+              <span class="seg__item" role="tab" aria-selected="false"><span class="seg__label">Pemasukan</span></span>
+            </div>
+
+            <div>
+              <div class="t-label" style="margin-bottom:var(--space-xs)">Pilih Warna Aksen:</div>
+              <div class="swatches" role="radiogroup" aria-label="Pilih warna aksen">
+                <button class="swatch" type="button" role="radio" aria-checked="true" aria-label="Warna Pink Sakura" style="background:var(--raw-primary-sakura-pink)"></button>
+                <button class="swatch" type="button" role="radio" aria-checked="false" aria-label="Warna Lavender" style="background:var(--raw-secondary-lavender)"></button>
+                <button class="swatch" type="button" role="radio" aria-checked="false" aria-label="Warna Peach" style="background:var(--raw-tertiary-peach)"></button>
+                <button class="swatch" type="button" role="radio" aria-checked="false" aria-label="Warna Hijau" style="background:var(--raw-success-mint-green)"></button>
+                <button class="swatch" type="button" role="radio" aria-checked="false" aria-label="Warna Biru" style="background:#64B5F6"></button>
+                <button class="swatch" type="button" role="radio" aria-checked="false" aria-label="Warna Ungu" style="background:var(--raw-secondary-lavender)"></button>
+                <button class="swatch" type="button" role="radio" aria-checked="false" aria-label="Warna Kuning" style="background:#FFD54F"></button>
+                <button class="swatch" type="button" role="radio" aria-checked="false" aria-label="Warna Merah" style="background:#FF8A80"></button>
+              </div>
+            </div>
+
+            <div>
+              <div class="t-label" style="margin-bottom:var(--space-xs)">Pilih Ikon (23 Pilihan):</div>
+              <div class="icon-grid" role="radiogroup" aria-label="Pilih ikon kategori">
+                <span class="icon-cell" role="radio" aria-checked="false" aria-label="Skincare &amp; Kecantikan" tabindex="0">Sk</span>
+                <span class="icon-cell" role="radio" aria-checked="true" aria-label="Laundry" tabindex="0">La</span>
+                <span class="icon-cell" role="radio" aria-checked="false" aria-label="Belanja &amp; Olshop" tabindex="0">Sh</span>
+                <span class="icon-cell" role="radio" aria-checked="false" aria-label="Gym &amp; Olahraga" tabindex="0">Gy</span>
+                <span class="icon-cell" role="radio" aria-checked="false" aria-label="Pulsa &amp; Kuota" tabindex="0">Ku</span>
+              </div>
+              <div class="t-caption" style="color:var(--text-muted);margin-top:var(--space-xs)">Scroll untuk melihat 23 ikon bawaan.</div>
+            </div>
+
+            <div class="dialog__actions">
+              <button class="btn btn--primary" type="button">Simpan</button>
+              <button class="btn btn--ghost" type="button">Batal</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="frame-wrap">
+    <div class="frame-label" data-suffix="Dialog Form Kategori">411dp · Dialog Form Kategori</div>
+    <div class="frame" data-width="411" data-theme="light" data-fontscale="100" aria-label="Dialog form kategori lebar 411dp">
+      <div class="app">
+        <div class="screen-header">
+          <button class="icon-btn" type="button" aria-label="Kembali">←</button>
+          <div class="grow"><div class="t-overline">Pengaturan</div><div class="t-screen-title">Kategori</div></div>
+          <button class="icon-btn" type="button" aria-label="Tambah kategori">+</button>
+        </div>
+        <div class="scroll" style="padding-bottom:var(--space-xs)">
+          <div class="row">
+            <span class="row__icon" aria-hidden="true">La</span>
+            <span class="row__body"><span class="t-row-title clip-1">Laundry</span><span class="t-caption row__sub">Pengeluaran • kustom</span></span>
+            <span class="row__trail"><span class="icon-btn" aria-label="Ubah kategori Laundry">✎</span></span>
+          </div>
+        </div>
+
+        <div class="scrim scrim--center">
+          <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="form-t2">
+            <div class="t-hero-title" id="form-t2" style="text-align:center">Tambah Kategori</div>
+
+            <div class="center-block">
+              <span class="row__icon" style="width:60px;height:60px;font-size:24px" aria-hidden="true">La</span>
+            </div>
+
+            <div class="field">
+              <span class="field__label">Nama Kategori</span>
+              <span class="field__box"><input type="text" value="Laundry" aria-label="Nama kategori"></span>
+              <span class="field__hint">Contoh: Laundry / Gym / Tabungan</span>
+            </div>
+
+            <div class="segmented" role="tablist" aria-label="Jenis kategori">
+              <span class="seg__item" role="tab" aria-selected="true"><span class="seg__label">Pengeluaran</span></span>
+              <span class="seg__item" role="tab" aria-selected="false"><span class="seg__label">Pemasukan</span></span>
+            </div>
+
+            <div>
+              <div class="t-label" style="margin-bottom:var(--space-xs)">Pilih Warna Aksen:</div>
+              <div class="swatches" role="radiogroup" aria-label="Pilih warna aksen">
+                <button class="swatch" type="button" role="radio" aria-checked="true" aria-label="Warna Pink Sakura" style="background:var(--raw-primary-sakura-pink)"></button>
+                <button class="swatch" type="button" role="radio" aria-checked="false" aria-label="Warna Lavender" style="background:var(--raw-secondary-lavender)"></button>
+                <button class="swatch" type="button" role="radio" aria-checked="false" aria-label="Warna Peach" style="background:var(--raw-tertiary-peach)"></button>
+                <button class="swatch" type="button" role="radio" aria-checked="false" aria-label="Warna Hijau" style="background:var(--raw-success-mint-green)"></button>
+                <button class="swatch" type="button" role="radio" aria-checked="false" aria-label="Warna Biru" style="background:#64B5F6"></button>
+                <button class="swatch" type="button" role="radio" aria-checked="false" aria-label="Warna Ungu" style="background:var(--raw-secondary-lavender)"></button>
+                <button class="swatch" type="button" role="radio" aria-checked="false" aria-label="Warna Kuning" style="background:#FFD54F"></button>
+                <button class="swatch" type="button" role="radio" aria-checked="false" aria-label="Warna Merah" style="background:#FF8A80"></button>
+              </div>
+            </div>
+
+            <div>
+              <div class="t-label" style="margin-bottom:var(--space-xs)">Pilih Ikon (23 Pilihan):</div>
+              <div class="icon-grid" role="radiogroup" aria-label="Pilih ikon kategori">
+                <span class="icon-cell" role="radio" aria-checked="false" aria-label="Skincare &amp; Kecantikan" tabindex="0">Sk</span>
+                <span class="icon-cell" role="radio" aria-checked="true" aria-label="Laundry" tabindex="0">La</span>
+                <span class="icon-cell" role="radio" aria-checked="false" aria-label="Belanja &amp; Olshop" tabindex="0">Sh</span>
+                <span class="icon-cell" role="radio" aria-checked="false" aria-label="Gym &amp; Olahraga" tabindex="0">Gy</span>
+                <span class="icon-cell" role="radio" aria-checked="false" aria-label="Pulsa &amp; Kuota" tabindex="0">Ku</span>
+              </div>
+              <div class="t-caption" style="color:var(--text-muted);margin-top:var(--space-xs)">Scroll untuk melihat 23 ikon bawaan.</div>
+            </div>
+
+            <div class="dialog__actions">
+              <button class="btn btn--primary" type="button">Simpan</button>
+              <button class="btn btn--ghost" type="button">Batal</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="legend">
+  <b>Catatan jujur:</b> warna hex pada swatch dan label singkat ikon pada wireframe
+  adalah <b>placeholder</b>; aplikasi memakai <code>availableCategoryIcons</code>
+  (23 ikon Material) dan 8 hex warna di <code>ManageCategoriesScreen.kt:372-375</code>
+  yang dianjurkan dipindahkan ke token. Grid ikon pada aplikasi harus tetap bisa
+  di-scroll, bukan terpotong.
+</footer>
+
+<script src="_shared.js"></script>
+</body>
+</html>

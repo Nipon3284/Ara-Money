@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beranda — Dialog Konfirmasi · Ara Money Wireframe</title>
+<link rel="stylesheet" href="../design-systems/ara-money/tokens/colors_and_type.css">
+<link rel="stylesheet" href="_shared.css">
+</head>
+<body>
+
+<header class="page-head">
+  <div class="crumb">Ara Money · Mockup · Beranda</div>
+  <h1>Beranda — Dialog konfirmasi (overlay)</h1>
+  <div class="meta">
+    <span class="tag tag--ok">Didukung aplikasi</span>
+    <span class="tag tag--info">Data ilustrasi</span>
+  </div>
+  <div class="toolbar">
+    <button data-toggle-theme="light" aria-pressed="true">Light</button>
+    <button data-toggle-theme="dark" aria-pressed="false">Dark</button>
+    <button data-toggle-fontscale="100" aria-pressed="true">Font 100%</button>
+    <button data-toggle-fontscale="200" aria-pressed="false">Font 200%</button>
+    <button data-toggle-width="320" aria-pressed="true">320dp</button>
+    <button data-toggle-width="411" aria-pressed="false">411dp</button>
+  </div>
+  <p class="notes">
+    Frame kiri: <b>DeleteTransactionDialog</b> (destruktif). Frame kanan:
+    <b>OldTransactionWarningDialog</b> (transaksi &gt; 24 jam). Keduanya memakai
+    <code>AraConfirmDialog</code> — bentuk 28dp, ikon 32dp, tombol aksi 48dp.
+    Salinan dialog berasal dari <code>strings.xml</code>. Snackbar "Urungkan" muncul
+    setelah hapus (pola yang sudah ada).
+  </p>
+</header>
+
+<section class="frames">
+  <div class="frame-wrap">
+    <div class="frame-label" data-suffix="Dialog Hapus">320dp · Dialog Hapus</div>
+    <div class="frame" data-width="320" data-theme="light" data-fontscale="100" aria-label="Dialog hapus transaksi lebar 320dp">
+      <div class="app">
+        <div class="screen-header">
+          <div class="grow">
+            <div class="t-overline">Halo, semangat hari ini!</div>
+            <div class="t-screen-title">Nabila</div>
+          </div>
+          <div class="avatar" aria-hidden="true">N</div>
+        </div>
+        <div class="scroll">
+          <section class="card card--thin">
+            <div class="t-section">Transaksi Hari Ini</div>
+            <div class="row"><span class="row__icon" aria-hidden="true">Bb</span><span class="row__body"><span class="t-row-title clip-1">Kopi &amp; Boba</span><span class="t-caption row__sub">Hari ini, 14:20</span></span><span class="tx__amount tx__amount--out t-row-title">−Rp22.000</span></div>
+          </section>
+          <div class="footer-space"></div>
+        </div>
+
+        <div class="scrim scrim--center">
+          <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="dlg-hapus-t" aria-describedby="dlg-hapus-d">
+            <span class="dialog__icon" aria-hidden="true">!</span>
+            <div class="t-hero-title" id="dlg-hapus-t">Hapus transaksi?</div>
+            <div class="t-body-sm" id="dlg-hapus-d" style="color:var(--text-muted)">Catatan senilai Rp22.000 akan dihapus. Kakak masih bisa mengurungkannya sesaat setelah dihapus.</div>
+            <div class="dialog__actions">
+              <button class="btn btn--danger" type="button">Hapus</button>
+              <button class="btn btn--ghost" type="button">Batal</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="frame-wrap">
+    <div class="frame-label" data-suffix="Dialog Transaksi Lama">411dp · Dialog Transaksi Lama</div>
+    <div class="frame" data-width="411" data-theme="light" data-fontscale="100" aria-label="Dialog peringatan transaksi lama lebar 411dp">
+      <div class="app">
+        <div class="screen-header">
+          <div class="grow">
+            <div class="t-overline">Halo, semangat hari ini!</div>
+            <div class="t-screen-title">Nabila</div>
+          </div>
+          <div class="avatar" aria-hidden="true">N</div>
+        </div>
+        <div class="scroll">
+          <section class="card card--thin">
+            <div class="t-section">Transaksi Hari Ini</div>
+            <div class="row"><span class="row__icon" aria-hidden="true">Mc</span><span class="row__body"><span class="t-row-title clip-1">Makan Cantik / Warteg</span><span class="t-caption row__sub">Kemarin, 12:05</span></span><span class="tx__amount tx__amount--out t-row-title">−Rp18.000</span></div>
+          </section>
+          <div class="footer-space"></div>
+        </div>
+
+        <div class="scrim scrim--center">
+          <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="dlg-lama-t" aria-describedby="dlg-lama-d">
+            <span class="dialog__icon" aria-hidden="true">!</span>
+            <div class="t-hero-title" id="dlg-lama-t">Ubah transaksi lama?</div>
+            <div class="t-body-sm" id="dlg-lama-d" style="color:var(--text-muted)">Transaksi senilai Rp18.000 ini dicatat lebih dari 24 jam yang lalu. Mengubahnya akan memengaruhi riwayat saldo sebelumnya.</div>
+            <div class="dialog__actions">
+              <button class="btn btn--primary" type="button">Tetap Ubah</button>
+              <button class="btn btn--ghost" type="button">Batal</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="legend">
+  <b>Catatan aksesibilitas:</b> dialog memakai <code>role="alertdialog"</code> +
+  <code>aria-modal</code>; konten dialog dapat di-scroll bila teks membesar
+  (max-height 92%). Tombol aksi minimum 48dp. Salinan <b>tidak diubah</b> — sesuai
+  <code>strings.xml</code>.
+</footer>
+
+<script src="_shared.js"></script>
+</body>
+</html>

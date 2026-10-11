@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laporan — Segmen Kategori · Ara Money Wireframe</title>
+<link rel="stylesheet" href="../design-systems/ara-money/tokens/colors_and_type.css">
+<link rel="stylesheet" href="_shared.css">
+</head>
+<body>
+
+<header class="page-head">
+  <div class="crumb">Ara Money · Mockup · Laporan</div>
+  <h1>Laporan — Segmen "Kategori"</h1>
+  <div class="meta">
+    <span class="tag tag--ok">Didukung aplikasi</span>
+    <span class="tag tag--info">Data ilustrasi</span>
+  </div>
+  <div class="toolbar">
+    <button data-toggle-theme="light" aria-pressed="true">Light</button>
+    <button data-toggle-theme="dark" aria-pressed="false">Dark</button>
+    <button data-toggle-fontscale="100" aria-pressed="true">Font 100%</button>
+    <button data-toggle-fontscale="200" aria-pressed="false">Font 200%</button>
+    <button data-toggle-width="320" aria-pressed="true">320dp</button>
+    <button data-toggle-width="411" aria-pressed="false">411dp</button>
+  </div>
+  <p class="notes">
+    Baris breakdown memakai pola <code>CategoryBreakdownItem</code> (ikon 38dp, progress 6dp,
+    persen, <code>clearAndSetSemantics</code> dengan status filter). Perbaikan desain:
+    baris diberi <code>Role</code> + indikasi terpilih agar TalkBack menyebut status filter.
+  </p>
+</header>
+
+<section class="frames">
+  <div class="frame-wrap">
+    <div class="frame-label" data-suffix="Segmen Kategori">320dp · Segmen Kategori</div>
+    <div class="frame" data-width="320" data-theme="light" data-fontscale="100" aria-label="Laporan segmen kategori lebar 320dp">
+      <div class="app">
+        <div class="screen-header">
+          <div class="grow"><div class="t-overline">Evaluasi keuangan</div><div class="t-screen-title">Laporan</div></div>
+        </div>
+        <div class="scroll">
+          <div class="segmented" role="tablist" aria-label="Jenis periode">
+            <span class="seg__item" role="tab" aria-selected="true"><span class="seg__label">Bulanan</span></span>
+            <span class="seg__item" role="tab" aria-selected="false"><span class="seg__label">Harian</span></span>
+            <span class="seg__item" role="tab" aria-selected="false"><span class="seg__label">Rentang</span></span>
+          </div>
+          <div class="segmented" role="tablist" aria-label="Isi laporan">
+            <span class="seg__item" role="tab" aria-selected="false"><span class="seg__label">Ringkasan</span></span>
+            <span class="seg__item" role="tab" aria-selected="true"><span class="seg__label">Kategori</span></span>
+            <span class="seg__item" role="tab" aria-selected="false"><span class="seg__label">Transaksi</span></span>
+          </div>
+          <div class="card card--thin">
+            <div class="row row--plain"><span class="icon-btn" aria-hidden="true">‹</span><span class="t-label grow" style="text-align:center">Oktober 2026</span><span class="icon-btn" aria-hidden="true">›</span></div>
+          </div>
+
+          <section class="card card--thin">
+            <div class="t-section">Pengeluaran per Kategori</div>
+
+            <div class="row" role="checkbox" aria-checked="true" tabindex="0" style="align-items:flex-start;flex-direction:column;gap:var(--space-xs)">
+              <div style="display:flex;align-items:center;gap:var(--space-sm);width:100%">
+                <span class="row__icon" aria-hidden="true">Kb</span>
+                <span class="row__body"><span class="t-label">Kopi &amp; Boba</span><span class="t-caption row__sub">12 transaksi</span></span>
+                <span style="text-align:right"><span class="t-label money block">Rp520.800</span><span class="t-caption" style="color:var(--text-muted)">42%</span></span>
+              </div>
+              <div class="progress" style="width:100%"><div class="progress__bar" style="width:42%"></div></div>
+            </div>
+
+            <div class="row" role="checkbox" aria-checked="false" tabindex="0" style="align-items:flex-start;flex-direction:column;gap:var(--space-xs)">
+              <div style="display:flex;align-items:center;gap:var(--space-sm);width:100%">
+                <span class="row__icon" aria-hidden="true">Sk</span>
+                <span class="row__body"><span class="t-label">Skincare &amp; Make-up</span><span class="t-caption row__sub">4 transaksi</span></span>
+                <span style="text-align:right"><span class="t-label money block">Rp322.400</span><span class="t-caption" style="color:var(--text-muted)">26%</span></span>
+              </div>
+              <div class="progress" style="width:100%"><div class="progress__bar" style="width:26%"></div></div>
+            </div>
+
+            <div class="row" role="checkbox" aria-checked="false" tabindex="0" style="align-items:flex-start;flex-direction:column;gap:var(--space-xs)">
+              <div style="display:flex;align-items:center;gap:var(--space-sm);width:100%">
+                <span class="row__icon" aria-hidden="true">Mc</span>
+                <span class="row__body"><span class="t-label">Makan Cantik / Warteg</span><span class="t-caption row__sub">21 transaksi</span></span>
+                <span style="text-align:right"><span class="t-label money block">Rp223.200</span><span class="t-caption" style="color:var(--text-muted)">18%</span></span>
+              </div>
+              <div class="progress" style="width:100%"><div class="progress__bar" style="width:18%"></div></div>
+            </div>
+
+            <div class="row" role="checkbox" aria-checked="false" tabindex="0" style="align-items:flex-start;flex-direction:column;gap:var(--space-xs)">
+              <div style="display:flex;align-items:center;gap:var(--space-sm);width:100%">
+                <span class="row__icon" aria-hidden="true">Oj</span>
+                <span class="row__body"><span class="t-label">Ojek Online</span><span class="t-caption row__sub">9 transaksi</span></span>
+                <span style="text-align:right"><span class="t-label money block">Rp173.600</span><span class="t-caption" style="color:var(--text-muted)">14%</span></span>
+              </div>
+              <div class="progress" style="width:100%"><div class="progress__bar" style="width:14%"></div></div>
+            </div>
+          </section>
+          <div class="watermark" aria-hidden="true">✨ hansara 🌸</div>
+          <div class="footer-space"></div>
+        </div>
+        <nav class="bottombar" aria-label="Navigasi bawah">
+          <span class="bottombar__item"><span class="dot"></span>Beranda</span>
+          <span class="bottombar__item" aria-current="page"><span class="dot"></span>Laporan</span>
+          <span class="bottombar__item"><span class="dot"></span>Utang</span>
+          <span class="bottombar__item"><span class="dot"></span>Pengaturan</span>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <div class="frame-wrap">
+    <div class="frame-label" data-suffix="Segmen Kategori">411dp · Segmen Kategori</div>
+    <div class="frame" data-width="411" data-theme="light" data-fontscale="100" aria-label="Laporan segmen kategori lebar 411dp">
+      <div class="app">
+        <div class="screen-header">
+          <div class="grow"><div class="t-overline">Evaluasi keuangan</div><div class="t-screen-title">Laporan</div></div>
+        </div>
+        <div class="scroll">
+          <div class="segmented" role="tablist" aria-label="Jenis periode">
+            <span class="seg__item" role="tab" aria-selected="true"><span class="seg__label">Bulanan</span></span>
+            <span class="seg__item" role="tab" aria-selected="false"><span class="seg__label">Harian</span></span>
+            <span class="seg__item" role="tab" aria-selected="false"><span class="seg__label">Rentang</span></span>
+          </div>
+          <div class="segmented" role="tablist" aria-label="Isi laporan">
+            <span class="seg__item" role="tab" aria-selected="false"><span class="seg__label">Ringkasan</span></span>
+            <span class="seg__item" role="tab" aria-selected="true"><span class="seg__label">Kategori</span></span>
+            <span class="seg__item" role="tab" aria-selected="false"><span class="seg__label">Transaksi</span></span>
+          </div>
+          <div class="card card--thin">
+            <div class="row row--plain"><span class="icon-btn" aria-hidden="true">‹</span><span class="t-label grow" style="text-align:center">Oktober 2026</span><span class="icon-btn" aria-hidden="true">›</span></div>
+          </div>
+
+          <section class="card card--thin">
+            <div class="t-section">Pengeluaran per Kategori</div>
+            <div class="row" role="checkbox" aria-checked="true" tabindex="0" style="align-items:flex-start;flex-direction:column;gap:var(--space-xs)">
+              <div style="display:flex;align-items:center;gap:var(--space-sm);width:100%">
+                <span class="row__icon" aria-hidden="true">Kb</span>
+                <span class="row__body"><span class="t-label">Kopi &amp; Boba</span><span class="t-caption row__sub">12 transaksi</span></span>
+                <span style="text-align:right"><span class="t-label money block">Rp520.800</span><span class="t-caption" style="color:var(--text-muted)">42%</span></span>
+              </div>
+              <div class="progress" style="width:100%"><div class="progress__bar" style="width:42%"></div></div>
+            </div>
+            <div class="row" role="checkbox" aria-checked="false" tabindex="0" style="align-items:flex-start;flex-direction:column;gap:var(--space-xs)">
+              <div style="display:flex;align-items:center;gap:var(--space-sm);width:100%">
+                <span class="row__icon" aria-hidden="true">Sk</span>
+                <span class="row__body"><span class="t-label">Skincare &amp; Make-up</span><span class="t-caption row__sub">4 transaksi</span></span>
+                <span style="text-align:right"><span class="t-label money block">Rp322.400</span><span class="t-caption" style="color:var(--text-muted)">26%</span></span>
+              </div>
+              <div class="progress" style="width:100%"><div class="progress__bar" style="width:26%"></div></div>
+            </div>
+            <div class="row" role="checkbox" aria-checked="false" tabindex="0" style="align-items:flex-start;flex-direction:column;gap:var(--space-xs)">
+              <div style="display:flex;align-items:center;gap:var(--space-sm);width:100%">
+                <span class="row__icon" aria-hidden="true">Mc</span>
+                <span class="row__body"><span class="t-label">Makan Cantik / Warteg</span><span class="t-caption row__sub">21 transaksi</span></span>
+                <span style="text-align:right"><span class="t-label money block">Rp223.200</span><span class="t-caption" style="color:var(--text-muted)">18%</span></span>
+              </div>
+              <div class="progress" style="width:100%"><div class="progress__bar" style="width:18%"></div></div>
+            </div>
+            <div class="row" role="checkbox" aria-checked="false" tabindex="0" style="align-items:flex-start;flex-direction:column;gap:var(--space-xs)">
+              <div style="display:flex;align-items:center;gap:var(--space-sm);width:100%">
+                <span class="row__icon" aria-hidden="true">Oj</span>
+                <span class="row__body"><span class="t-label">Ojek Online</span><span class="t-caption row__sub">9 transaksi</span></span>
+                <span style="text-align:right"><span class="t-label money block">Rp173.600</span><span class="t-caption" style="color:var(--text-muted)">14%</span></span>
+              </div>
+              <div class="progress" style="width:100%"><div class="progress__bar" style="width:14%"></div></div>
+            </div>
+          </section>
+          <div class="watermark" aria-hidden="true">✨ hansara 🌸</div>
+          <div class="footer-space"></div>
+        </div>
+        <nav class="bottombar" aria-label="Navigasi bawah">
+          <span class="bottombar__item"><span class="dot"></span>Beranda</span>
+          <span class="bottombar__item" aria-current="page"><span class="dot"></span>Laporan</span>
+          <span class="bottombar__item"><span class="dot"></span>Utang</span>
+          <span class="bottombar__item"><span class="dot"></span>Pengaturan</span>
+        </nav>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="legend">
+  <b>Catatan:</b> nominal &amp; persentase ilustrasi. Perilaku filter (ketuk untuk
+  menyaring, ketuk lagi untuk membatalkan) tidak diubah.
+</footer>
+
+<script src="_shared.js"></script>
+</body>
+</html>

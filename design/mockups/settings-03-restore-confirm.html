@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pengaturan — Dialog Konfirmasi Pemulihan · Ara Money Wireframe</title>
+<link rel="stylesheet" href="../design-systems/ara-money/tokens/colors_and_type.css">
+<link rel="stylesheet" href="_shared.css">
+</head>
+<body>
+
+<header class="page-head">
+  <div class="crumb">Ara Money · Mockup · Pengaturan</div>
+  <h1>Pengaturan — Dialog konfirmasi pemulihan data</h1>
+  <div class="meta">
+    <span class="tag tag--ok">Didukung aplikasi · backupPreview</span>
+    <span class="tag tag--info">Data ilustrasi</span>
+  </div>
+  <div class="toolbar">
+    <button data-toggle-theme="light" aria-pressed="true">Light</button>
+    <button data-toggle-theme="dark" aria-pressed="false">Dark</button>
+    <button data-toggle-fontscale="100" aria-pressed="true">Font 100%</button>
+    <button data-toggle-fontscale="200" aria-pressed="false">Font 200%</button>
+    <button data-toggle-width="320" aria-pressed="true">320dp</button>
+    <button data-toggle-width="411" aria-pressed="false">411dp</button>
+  </div>
+  <p class="notes">
+    Dialog tampil setelah berkas cadangan diperiksa (<code>inspectBackupFile</code> →
+    <code>BackupPreview</code>). Salinan dari <code>SettingsScreen.kt:267-280</code>.
+    Pada font scale 200% isi dialog dapat di-scroll (max-height 92%) dan tombol
+    tetap 48dp — memakai token, bukan tinggi tetap.
+  </p>
+</header>
+
+<section class="frames">
+  <div class="frame-wrap">
+    <div class="frame-label" data-suffix="Dialog Pemulihan">320dp · Dialog Pemulihan</div>
+    <div class="frame" data-width="320" data-theme="light" data-fontscale="100" aria-label="Dialog konfirmasi pemulihan lebar 320dp">
+      <div class="app">
+        <div class="screen-header">
+          <div class="grow"><div class="t-overline">Personalisasi &amp; cadangan</div><div class="t-screen-title">Pengaturan</div></div>
+        </div>
+        <div class="scroll">
+          <section class="card card--thin">
+            <div class="t-section">Cadangan data (100% offline)</div>
+            <div class="btn-row">
+              <button class="btn btn--primary" type="button">Cadangkan</button>
+              <button class="btn btn--outline" type="button" style="color:var(--accent);border-color:var(--accent)">Pulihkan</button>
+            </div>
+          </section>
+        </div>
+
+        <div class="scrim scrim--center">
+          <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="restore-t">
+            <span class="dialog__icon" aria-hidden="true">↑</span>
+            <div class="t-hero-title" id="restore-t">Pulihkan data cadangan?</div>
+            <div class="t-body-sm" style="color:var(--text-muted)">
+              Berkas cadangan Ara Money ditemukan:<br>
+              • 46 transaksi<br>
+              • 9 catatan utang &amp; piutang<br>
+              • Dicadangkan 1 Okt 2026, 20:15<br><br>
+              Data akan digabungkan dengan data yang ada tanpa menghapus riwayat sebelumnya.
+            </div>
+            <div class="dialog__actions">
+              <button class="btn btn--primary" type="button">Pulihkan</button>
+              <button class="btn btn--ghost" type="button">Batal</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="frame-wrap">
+    <div class="frame-label" data-suffix="Dialog Pemulihan">411dp · Dialog Pemulihan</div>
+    <div class="frame" data-width="411" data-theme="light" data-fontscale="100" aria-label="Dialog konfirmasi pemulihan lebar 411dp">
+      <div class="app">
+        <div class="screen-header">
+          <div class="grow"><div class="t-overline">Personalisasi &amp; cadangan</div><div class="t-screen-title">Pengaturan</div></div>
+        </div>
+        <div class="scroll">
+          <section class="card card--thin">
+            <div class="t-section">Cadangan data (100% offline)</div>
+            <div class="btn-row">
+              <button class="btn btn--primary" type="button">Cadangkan</button>
+              <button class="btn btn--outline" type="button" style="color:var(--accent);border-color:var(--accent)">Pulihkan</button>
+            </div>
+          </section>
+        </div>
+
+        <div class="scrim scrim--center">
+          <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="restore-t2">
+            <span class="dialog__icon" aria-hidden="true">↑</span>
+            <div class="t-hero-title" id="restore-t2">Pulihkan data cadangan?</div>
+            <div class="t-body-sm" style="color:var(--text-muted)">
+              Berkas cadangan Ara Money ditemukan:<br>
+              • 46 transaksi<br>
+              • 9 catatan utang &amp; piutang<br>
+              • Dicadangkan 1 Okt 2026, 20:15<br><br>
+              Data akan digabungkan dengan data yang ada tanpa menghapus riwayat sebelumnya.
+            </div>
+            <div class="dialog__actions">
+              <button class="btn btn--primary" type="button">Pulihkan</button>
+              <button class="btn btn--ghost" type="button">Batal</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="legend">
+  <b>Fakta penting (tidak diubah):</b> pemulihan <b>menggabungkan</b> data
+  (<code>insert... REPLACE</code>) dan tidak menyertakan preferensi DataStore
+  (profil, tema, tanggal kiriman). Ini diketahui sebagai risiko terpisah pada audit
+  dan sengaja tidak diperbaiki pada tahap desain.
+</footer>
+
+<script src="_shared.js"></script>
+</body>
+</html>

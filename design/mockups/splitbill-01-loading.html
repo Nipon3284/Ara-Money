@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Utang &amp; Piutang — Loading · Ara Money Wireframe</title>
+<link rel="stylesheet" href="../design-systems/ara-money/tokens/colors_and_type.css">
+<link rel="stylesheet" href="_shared.css">
+</head>
+<body>
+
+<header class="page-head">
+  <div class="crumb">Ara Money · Mockup · Utang &amp; Piutang</div>
+  <h1>Utang &amp; Piutang — Loading</h1>
+  <div class="meta">
+    <span class="tag tag--ok">Didukung aplikasi · isLoading</span>
+    <span class="tag tag--info">Data ilustrasi</span>
+  </div>
+  <div class="toolbar">
+    <button data-toggle-theme="light" aria-pressed="true">Light</button>
+    <button data-toggle-theme="dark" aria-pressed="false">Dark</button>
+    <button data-toggle-fontscale="100" aria-pressed="true">Font 100%</button>
+    <button data-toggle-fontscale="200" aria-pressed="false">Font 200%</button>
+    <button data-toggle-width="320" aria-pressed="true">320dp</button>
+    <button data-toggle-width="411" aria-pressed="false">411dp</button>
+  </div>
+  <p class="notes">
+    Skeleton Utang/Piutang: kartu ringkasan 120dp + 3 baris orang 72dp
+    (sesuai <code>SplitBillScreen.kt:158-161</code>).
+  </p>
+</header>
+
+<section class="frames">
+  <div class="frame-wrap">
+    <div class="frame-label" data-suffix="Utang Loading">320dp · Utang Loading</div>
+    <div class="frame" data-width="320" data-theme="light" data-fontscale="100" aria-label="Utang loading lebar 320dp">
+      <div class="app">
+        <div class="screen-header">
+          <div class="grow"><div class="t-overline">Buku catatan</div><div class="t-screen-title">Utang &amp; Piutang</div></div>
+        </div>
+        <div class="scroll">
+          <div class="skeleton">
+            <div class="sk" style="height:120px;border-radius:var(--radius-large)"></div>
+            <div class="sk" style="height:48px;border-radius:var(--radius-button)"></div>
+            <div class="sk sk--row"></div>
+            <div class="sk sk--row"></div>
+            <div class="sk sk--row"></div>
+          </div>
+          <div class="footer-space"></div>
+        </div>
+        <div class="fab-slot"><button class="fab" type="button" aria-label="Tambah catatan utang atau piutang">+</button></div>
+        <nav class="bottombar" aria-label="Navigasi bawah">
+          <span class="bottombar__item"><span class="dot"></span>Beranda</span>
+          <span class="bottombar__item"><span class="dot"></span>Laporan</span>
+          <span class="bottombar__item" aria-current="page"><span class="dot"></span>Utang</span>
+          <span class="bottombar__item"><span class="dot"></span>Pengaturan</span>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <div class="frame-wrap">
+    <div class="frame-label" data-suffix="Utang Loading">411dp · Utang Loading</div>
+    <div class="frame" data-width="411" data-theme="light" data-fontscale="100" aria-label="Utang loading lebar 411dp">
+      <div class="app">
+        <div class="screen-header">
+          <div class="grow"><div class="t-overline">Buku catatan</div><div class="t-screen-title">Utang &amp; Piutang</div></div>
+        </div>
+        <div class="scroll">
+          <div class="skeleton">
+            <div class="sk" style="height:120px;border-radius:var(--radius-large)"></div>
+            <div class="sk" style="height:48px;border-radius:var(--radius-button)"></div>
+            <div class="sk sk--row"></div>
+            <div class="sk sk--row"></div>
+            <div class="sk sk--row"></div>
+          </div>
+          <div class="footer-space"></div>
+        </div>
+        <div class="fab-slot"><button class="fab" type="button" aria-label="Tambah catatan utang atau piutang">+</button></div>
+        <nav class="bottombar" aria-label="Navigasi bawah">
+          <span class="bottombar__item"><span class="dot"></span>Beranda</span>
+          <span class="bottombar__item"><span class="dot"></span>Laporan</span>
+          <span class="bottombar__item" aria-current="page"><span class="dot"></span>Utang</span>
+          <span class="bottombar__item"><span class="dot"></span>Pengaturan</span>
+        </nav>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="legend">
+  <b>Catatan:</b> placeholder berdenyut adalah representasi wireframe dari
+  <code>SkeletonBlock</code> (opacity 0.45→0.9, 800ms).
+</footer>
+
+<script src="_shared.js"></script>
+</body>
+</html>

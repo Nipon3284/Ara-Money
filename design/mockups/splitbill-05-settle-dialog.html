@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Utang &amp; Piutang — Dialog Lunas &amp; Hapus · Ara Money Wireframe</title>
+<link rel="stylesheet" href="../design-systems/ara-money/tokens/colors_and_type.css">
+<link rel="stylesheet" href="_shared.css">
+</head>
+<body>
+
+<header class="page-head">
+  <div class="crumb">Ara Money · Mockup · Utang &amp; Piutang</div>
+  <h1>Utang &amp; Piutang — Dialog tandai lunas &amp; hapus catatan</h1>
+  <div class="meta">
+    <span class="tag tag--ok">Didukung aplikasi</span>
+    <span class="tag tag--info">Data ilustrasi</span>
+  </div>
+  <div class="toolbar">
+    <button data-toggle-theme="light" aria-pressed="true">Light</button>
+    <button data-toggle-theme="dark" aria-pressed="false">Dark</button>
+    <button data-toggle-fontscale="100" aria-pressed="true">Font 100%</button>
+    <button data-toggle-fontscale="200" aria-pressed="false">Font 200%</button>
+    <button data-toggle-width="320" aria-pressed="true">320dp</button>
+    <button data-toggle-width="411" aria-pressed="false">411dp</button>
+  </div>
+  <p class="notes">
+    Dialog pelunasan memakai <code>AraConfirmDialog</code> + <code>extraContent</code>
+    berisi opsi "Catat sebagai pemasukan/pengeluaran" yang menentukan apakah transaksi
+    kas dibuat (<code>SettleSplitBillUseCase</code>). <b>Aturan ini tidak diubah</b> —
+    mockup hanya menyatukan gaya tombol ke 48dp.
+  </p>
+</header>
+
+<section class="frames">
+  <div class="frame-wrap">
+    <div class="frame-label" data-suffix="Dialog Lunas">320dp · Dialog Lunas</div>
+    <div class="frame" data-width="320" data-theme="light" data-fontscale="100" aria-label="Dialog tandai lunas lebar 320dp">
+      <div class="app">
+        <div class="screen-header">
+          <div class="grow"><div class="t-overline">Buku catatan</div><div class="t-screen-title">Utang &amp; Piutang</div></div>
+        </div>
+        <div class="scroll" style="padding-bottom:var(--space-xs)">
+          <div class="row"><span class="row__icon" aria-hidden="true">NA</span><span class="row__body"><span class="t-row-title">Nabila</span><span class="t-caption row__sub">2 catatan aktif</span></span><span class="row__trail"><span class="t-label money">Rp70.000</span></span></div>
+        </div>
+
+        <div class="scrim scrim--center">
+          <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="lunas-t">
+            <span class="dialog__icon" aria-hidden="true">✓</span>
+            <div class="t-hero-title" id="lunas-t">Tandai lunas?</div>
+            <div class="t-body-sm" style="color:var(--text-muted)">Tandai bahwa Nabila sudah membayar Rp45.000.</div>
+
+            <div class="card card--flat" style="padding:var(--space-sm)">
+              <label style="display:flex;gap:var(--space-sm);align-items:flex-start;min-height:var(--touch-min)">
+                <input type="checkbox" checked style="width:24px;height:24px;margin-top:var(--space-xxs)">
+                <span>
+                  <span class="t-label" style="display:block">Catat sebagai pemasukan</span>
+                  <span class="t-caption" style="color:var(--text-muted)">Saldo bertambah Rp45.000</span>
+                </span>
+              </label>
+            </div>
+
+            <div class="dialog__actions">
+              <button class="btn btn--primary" type="button">Tandai Lunas</button>
+              <button class="btn btn--ghost" type="button">Batal</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="frame-wrap">
+    <div class="frame-label" data-suffix="Dialog Hapus">411dp · Dialog Hapus</div>
+    <div class="frame" data-width="411" data-theme="light" data-fontscale="100" aria-label="Dialog hapus catatan utang lebar 411dp">
+      <div class="app">
+        <div class="screen-header">
+          <div class="grow"><div class="t-overline">Buku catatan</div><div class="t-screen-title">Utang &amp; Piutang</div></div>
+        </div>
+        <div class="scroll" style="padding-bottom:var(--space-xs)">
+          <div class="row"><span class="row__icon" aria-hidden="true">RA</span><span class="row__body"><span class="t-row-title">Raka</span><span class="t-caption row__sub">1 catatan aktif</span></span><span class="row__trail"><span class="t-label money">Rp25.000</span></span></div>
+        </div>
+
+        <div class="scrim scrim--center">
+          <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="hapus-t">
+            <span class="dialog__icon" aria-hidden="true">!</span>
+            <div class="t-hero-title" id="hapus-t">Hapus catatan?</div>
+            <div class="t-body-sm" style="color:var(--text-muted)">Catatan Rp25.000 untuk Raka akan dihapus. Kakak masih bisa mengurungkannya sesaat setelah dihapus.</div>
+            <div class="dialog__actions">
+              <button class="btn btn--danger" type="button">Hapus</button>
+              <button class="btn btn--ghost" type="button">Batal</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="legend">
+  <b>Perilaku yang dipertahankan:</b> centang "Catat sebagai pemasukan/pengeluaran"
+  menentukan pembuatan transaksi kas dengan kategori sistem Hutang/Piutang; dialog hapus
+  memakai aksi Urungkan lewat snackbar. <b>Tidak ada perubahan logika pelunasan.</b>
+</footer>
+
+<script src="_shared.js"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laporan — Error (RENCANA) · Ara Money Wireframe</title>
+<link rel="stylesheet" href="../design-systems/ara-money/tokens/colors_and_type.css">
+<link rel="stylesheet" href="_shared.css">
+</head>
+<body>
+
+<header class="page-head">
+  <div class="crumb">Ara Money · Mockup · Laporan</div>
+  <h1>Laporan — Error layar</h1>
+  <div class="meta">
+    <span class="tag tag--plan">RENCANA · belum didukung aplikasi</span>
+    <span class="tag tag--info">Data ilustrasi</span>
+  </div>
+  <div class="toolbar">
+    <button data-toggle-theme="light" aria-pressed="true">Light</button>
+    <button data-toggle-theme="dark" aria-pressed="false">Dark</button>
+    <button data-toggle-fontscale="100" aria-pressed="true">Font 100%</button>
+    <button data-toggle-fontscale="200" aria-pressed="false">Font 200%</button>
+    <button data-toggle-width="320" aria-pressed="true">320dp</button>
+    <button data-toggle-width="411" aria-pressed="false">411dp</button>
+  </div>
+  <p class="notes">
+    <b>Bukan perilaku aplikasi saat ini.</b> Laporan tidak punya state error: kegagalan
+    baca Room gagal senyap. Wireframe ini mendokumentasikan <code>AraErrorState</code>
+    beserta penjelasan bahwa penyambungannya ke <code>ReportViewModel</code> adalah
+    pekerjaan terpisah yang membutuhkan persetujuan.
+  </p>
+</header>
+
+<section class="frames">
+  <div class="frame-wrap">
+    <div class="frame-label" data-suffix="Error (RENCANA)">320dp · Error (RENCANA)</div>
+    <div class="frame" data-width="320" data-theme="light" data-fontscale="100" aria-label="Wireframe error Laporan rencana lebar 320dp">
+      <div class="app">
+        <div class="screen-header">
+          <div class="grow"><div class="t-overline">Evaluasi keuangan</div><div class="t-screen-title">Laporan</div></div>
+        </div>
+        <div class="scroll">
+          <div class="segmented" role="tablist" aria-label="Jenis periode">
+            <span class="seg__item" role="tab" aria-selected="true"><span class="seg__label">Bulanan</span></span>
+            <span class="seg__item" role="tab" aria-selected="false"><span class="seg__label">Harian</span></span>
+            <span class="seg__item" role="tab" aria-selected="false"><span class="seg__label">Rentang</span></span>
+          </div>
+          <div class="segmented" role="tablist" aria-label="Isi laporan">
+            <span class="seg__item" role="tab" aria-selected="true"><span class="seg__label">Ringkasan</span></span>
+            <span class="seg__item" role="tab" aria-selected="false"><span class="seg__label">Kategori</span></span>
+            <span class="seg__item" role="tab" aria-selected="false"><span class="seg__label">Transaksi</span></span>
+          </div>
+          <section class="empty" role="region" aria-label="Gagal memuat laporan">
+            <span class="empty__art" aria-hidden="true" style="background:var(--danger-container);color:var(--on-danger-container)">!</span>
+            <div class="t-section">Gagal menyusun laporan</div>
+            <div class="t-body-sm" style="color:var(--text-muted)">Ringkasan periode ini tidak bisa dibaca. Coba lagi ya, Kak.</div>
+            <button class="btn btn--primary" type="button">Coba lagi</button>
+          </section>
+          <div class="footer-space"></div>
+        </div>
+        <nav class="bottombar" aria-label="Navigasi bawah">
+          <span class="bottombar__item"><span class="dot"></span>Beranda</span>
+          <span class="bottombar__item" aria-current="page"><span class="dot"></span>Laporan</span>
+          <span class="bottombar__item"><span class="dot"></span>Utang</span>
+          <span class="bottombar__item"><span class="dot"></span>Pengaturan</span>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <div class="frame-wrap">
+    <div class="frame-label" data-suffix="Error (RENCANA)">411dp · Error (RENCANA)</div>
+    <div class="frame" data-width="411" data-theme="dark" data-fontscale="100" aria-label="Wireframe error Laporan rencana mode gelap lebar 411dp">
+      <div class="app">
+        <div class="screen-header">
+          <div class="grow"><div class="t-overline">Evaluasi keuangan</div><div class="t-screen-title">Laporan</div></div>
+        </div>
+        <div class="scroll">
+          <div class="segmented" role="tablist" aria-label="Jenis periode">
+            <span class="seg__item" role="tab" aria-selected="true"><span class="seg__label">Bulanan</span></span>
+            <span class="seg__item" role="tab" aria-selected="false"><span class="seg__label">Harian</span></span>
+            <span class="seg__item" role="tab" aria-selected="false"><span class="seg__label">Rentang</span></span>
+          </div>
+          <div class="segmented" role="tablist" aria-label="Isi laporan">
+            <span class="seg__item" role="tab" aria-selected="true"><span class="seg__label">Ringkasan</span></span>
+            <span class="seg__item" role="tab" aria-selected="false"><span class="seg__label">Kategori</span></span>
+            <span class="seg__item" role="tab" aria-selected="false"><span class="seg__label">Transaksi</span></span>
+          </div>
+          <section class="empty" role="region" aria-label="Gagal memuat laporan">
+            <span class="empty__art" aria-hidden="true" style="background:var(--danger-container);color:var(--on-danger-container)">!</span>
+            <div class="t-section">Gagal menyusun laporan</div>
+            <div class="t-body-sm" style="color:var(--text-muted)">Ringkasan periode ini tidak bisa dibaca. Coba lagi ya, Kak.</div>
+            <button class="btn btn--primary" type="button">Coba lagi</button>
+          </section>
+          <div class="footer-space"></div>
+        </div>
+        <nav class="bottombar" aria-label="Navigasi bawah">
+          <span class="bottombar__item"><span class="dot"></span>Beranda</span>
+          <span class="bottombar__item" aria-current="page"><span class="dot"></span>Laporan</span>
+          <span class="bottombar__item"><span class="dot"></span>Utang</span>
+          <span class="bottombar__item"><span class="dot"></span>Pengaturan</span>
+        </nav>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="legend">
+  <b>Batas jelas:</b> berkas ini <b>tidak</b> membuktikan kegagalan sudah ditangani.
+  Ia hanya menjadi acuan visual agar penanganan error nanti seragam di semua layar.
+</footer>
+
+<script src="_shared.js"></script>
+</body>
+</html>

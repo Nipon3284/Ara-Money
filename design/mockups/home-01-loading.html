@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beranda — Loading · Ara Money Wireframe</title>
+<link rel="stylesheet" href="../design-systems/ara-money/tokens/colors_and_type.css">
+<link rel="stylesheet" href="_shared.css">
+</head>
+<body>
+
+<header class="page-head">
+  <div class="crumb">Ara Money · Mockup · Beranda</div>
+  <h1>Beranda — Loading</h1>
+  <div class="meta">
+    <span class="tag tag--ok">Didukung aplikasi · isLoading</span>
+    <span class="tag tag--info">Data ilustrasi</span>
+  </div>
+  <div class="toolbar">
+    <button data-toggle-theme="light" aria-pressed="true">Light</button>
+    <button data-toggle-theme="dark" aria-pressed="false">Dark</button>
+    <button data-toggle-fontscale="100" aria-pressed="true">Font 100%</button>
+    <button data-toggle-fontscale="200" aria-pressed="false">Font 200%</button>
+    <button data-toggle-width="320" aria-pressed="true">320dp</button>
+    <button data-toggle-width="411" aria-pressed="false">411dp</button>
+  </div>
+  <p class="notes">
+    Kondisi: <b>loading</b> (muat pertama). Komponen asli: <code>ListScreenSkeleton</code> +
+    <code>SkeletonBlock</code> (<code>components/Skeleton.kt</code>), shimmer 800 ms,
+    deskripsi pembaca layar "Memuat data". Perbaikan desain: tinggi skeleton disamakan
+    dengan tinggi seksi asli (hero 260dp, baris 72dp) agar tidak ada lompatan layout.
+    Ikon pada wireframe adalah <b>placeholder</b> — ikon asli memakai Material Symbols
+    (23 ikon di <code>CategoryIconHelper.kt</code>).
+  </p>
+</header>
+
+<section class="frames">
+  <div class="frame-wrap">
+    <div class="frame-label" data-suffix="Beranda Loading">320dp · Beranda Loading</div>
+    <div class="frame" data-width="320" data-theme="light" data-fontscale="100" aria-label="Alur Beranda loading lebar 320dp">
+      <div class="app">
+        <div class="screen-header">
+          <div class="grow">
+            <div class="t-overline">Halo, semangat hari ini!</div>
+            <div class="t-screen-title">&nbsp;</div>
+          </div>
+          <div class="sk" style="width:48px;height:48px;border-radius:999px"></div>
+        </div>
+        <div class="scroll">
+          <div class="skeleton">
+            <div class="sk sk--hero" style="min-height:260px"></div>
+            <div class="sk sk--title"></div>
+            <div class="sk sk--row"></div>
+            <div class="sk sk--row"></div>
+            <div class="sk sk--row"></div>
+          </div>
+          <div class="footer-space"></div>
+        </div>
+        <nav class="bottombar" aria-label="Navigasi bawah">
+          <span class="bottombar__item" aria-current="page"><span class="dot"></span>Beranda</span>
+          <span class="bottombar__item"><span class="dot"></span>Laporan</span>
+          <span class="bottombar__item"><span class="dot"></span>Utang</span>
+          <span class="bottombar__item"><span class="dot"></span>Pengaturan</span>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <div class="frame-wrap">
+    <div class="frame-label" data-suffix="Beranda Loading">411dp · Beranda Loading</div>
+    <div class="frame" data-width="411" data-theme="light" data-fontscale="100" aria-label="Alur Beranda loading lebar 411dp">
+      <div class="app">
+        <div class="screen-header">
+          <div class="grow">
+            <div class="t-overline">Halo, semangat hari ini!</div>
+            <div class="t-screen-title">&nbsp;</div>
+          </div>
+          <div class="sk" style="width:48px;height:48px;border-radius:999px"></div>
+        </div>
+        <div class="scroll">
+          <div class="skeleton">
+            <div class="sk sk--hero" style="min-height:260px"></div>
+            <div class="sk sk--title"></div>
+            <div class="sk sk--row"></div>
+            <div class="sk sk--row"></div>
+            <div class="sk sk--row"></div>
+          </div>
+          <div class="footer-space"></div>
+        </div>
+        <nav class="bottombar" aria-label="Navigasi bawah">
+          <span class="bottombar__item" aria-current="page"><span class="dot"></span>Beranda</span>
+          <span class="bottombar__item"><span class="dot"></span>Laporan</span>
+          <span class="bottombar__item"><span class="dot"></span>Utang</span>
+          <span class="bottombar__item"><span class="dot"></span>Pengaturan</span>
+        </nav>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="legend">
+  <b>Catatan kondisi:</b> loading hanya pada muat pertama. Berganti filter kategori atau
+  menambah transaksi tidak memunculkan skeleton ulang (menghindari flicker) — keputusan
+  desain agar konten tidak "berkedip".
+</footer>
+
+<script src="_shared.js"></script>
+</body>
+</html>
