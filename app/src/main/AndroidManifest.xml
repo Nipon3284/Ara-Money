@@ -23,6 +23,23 @@
             </intent-filter>
         </activity>
 
+        <!-- Receiver Widget Jajan Hari Ini (SpongeBob & Squidward) -->
+        <receiver
+            android:name=".widget.DailyExpenseWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_daily_expense_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.aramoney.app.ACTION_UPDATE_WIDGET" />
+                <action android:name="android.intent.action.DATE_CHANGED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_daily_expense_info" />
+        </receiver>
+
     </application>
 
 </manifest>

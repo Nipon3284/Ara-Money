@@ -29,4 +29,12 @@
     <string name="dialog_old_transaction_title">Ubah transaksi lama?</string>
     <string name="dialog_old_transaction_message">Transaksi senilai %1$s ini dicatat lebih dari 24 jam yang lalu. Mengubahnya akan memengaruhi riwayat saldo sebelumnya.</string>
     <string name="dialog_old_transaction_confirm">Tetap Ubah</string>
+
+    <!-- Widget Jajan Hari Ini -->
+    <string name="widget_daily_expense_label">Jajan Hari Ini</string>
+    <string name="widget_daily_expense_description">Pantau pengeluaran jajan hari ini dengan ekspresi SpongeBob &amp; Squidward</string>
+    <string name="widget_day_placeholder">Sabtu</string>
+    <string name="widget_subtitle">Pengeluaran\nJajan · Hari ini</string>
+    <string name="widget_amount_placeholder">Rp 0</string>
+    <string name="widget_action_add">Tambah</string>
 </resources>

@@ -17,6 +17,7 @@ import com.aramoney.app.presentation.components.rememberAraSnackbarController
 import com.aramoney.app.presentation.theme.DeepBerryDark
 import com.aramoney.app.presentation.theme.PrimarySakuraPinkLight
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -43,13 +44,22 @@ import com.aramoney.app.presentation.splitbill.SplitBillScreen
 fun AraNavGraph(
     isOnboarded: Boolean,
     modifier: Modifier = Modifier,
-    navController: NavHostController = rememberNavController()
+    navController: NavHostController = rememberNavController(),
+    initialOpenAddSheet: Boolean = false,
+    onAddSheetConsumed: () -> Unit = {}
 ) {
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = navBackStackEntry?.destination?.route
 
     // State untuk menampilkan lembar catat transaksi (ModalBottomSheet overlay)
-    var isAddSheetOpen by remember { mutableStateOf(false) }
+    var isAddSheetOpen by remember { mutableStateOf(initialOpenAddSheet) }
+
+    LaunchedEffect(initialOpenAddSheet) {
+        if (initialOpenAddSheet) {
+            isAddSheetOpen = true
+            onAddSheetConsumed()
+        }
+    }
 
     val startDestination = if (isOnboarded) {
         AraScreen.Home.route

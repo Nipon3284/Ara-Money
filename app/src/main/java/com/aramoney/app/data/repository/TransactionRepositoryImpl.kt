@@ -1,16 +1,20 @@
 package com.aramoney.app.data.repository
 
+import android.content.Context
 import com.aramoney.app.data.local.dao.TransactionDao
 import com.aramoney.app.data.local.entity.CategorySpendSum
 import com.aramoney.app.data.local.entity.TransactionEntity
 import com.aramoney.app.domain.repository.TransactionRepository
+import com.aramoney.app.widget.DailyExpenseWidgetUpdater
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.Flow
 import javax.inject.Inject
 import javax.inject.Singleton
 
 @Singleton
 class TransactionRepositoryImpl @Inject constructor(
-    private val transactionDao: TransactionDao
+    private val transactionDao: TransactionDao,
+    @ApplicationContext private val context: Context
 ) : TransactionRepository {
 
     override fun getAllTransactions(): Flow<List<TransactionEntity>> =
@@ -40,15 +44,24 @@ class TransactionRepositoryImpl @Inject constructor(
     override suspend fun getTransactionById(id: Long): TransactionEntity? =
         transactionDao.getTransactionById(id)
 
-    override suspend fun insertTransaction(transaction: TransactionEntity): Long =
-        transactionDao.insertTransaction(transaction)
+    override suspend fun insertTransaction(transaction: TransactionEntity): Long {
+        val id = transactionDao.insertTransaction(transaction)
+        DailyExpenseWidgetUpdater.updateAllWidgets(context)
+        return id
+    }
 
-    override suspend fun updateTransaction(transaction: TransactionEntity) =
+    override suspend fun updateTransaction(transaction: TransactionEntity) {
         transactionDao.updateTransaction(transaction)
+        DailyExpenseWidgetUpdater.updateAllWidgets(context)
+    }
 
-    override suspend fun deleteTransaction(transaction: TransactionEntity) =
+    override suspend fun deleteTransaction(transaction: TransactionEntity) {
         transactionDao.deleteTransaction(transaction)
+        DailyExpenseWidgetUpdater.updateAllWidgets(context)
+    }
 
-    override suspend fun deleteTransactionById(id: Long) =
+    override suspend fun deleteTransactionById(id: Long) {
         transactionDao.deleteTransactionById(id)
+        DailyExpenseWidgetUpdater.updateAllWidgets(context)
+    }
 }

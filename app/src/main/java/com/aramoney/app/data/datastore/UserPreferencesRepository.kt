@@ -109,6 +109,7 @@ class UserPreferencesRepository @Inject constructor(
         context.dataStore.edit { preferences ->
             preferences[PreferencesKeys.DAILY_TARGET_BUDGET] = amount
         }
+        com.aramoney.app.widget.DailyExpenseWidgetUpdater.updateAllWidgets(context)
     }
 
     suspend fun completeOnboarding(
@@ -126,6 +127,7 @@ class UserPreferencesRepository @Inject constructor(
             preferences[PreferencesKeys.DAILY_TARGET_BUDGET] = dailyTargetBudget
             preferences[PreferencesKeys.IS_ONBOARDED] = true
         }
+        com.aramoney.app.widget.DailyExpenseWidgetUpdater.updateAllWidgets(context)
     }
 
     suspend fun updateProfile(name: String, avatarPresetId: String, photoPath: String?) {

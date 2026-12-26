@@ -1,6 +1,7 @@
 package com.aramoney.app
 
 import android.app.Application
+import com.aramoney.app.widget.DailyExpenseWidgetUpdater
 import dagger.hilt.android.HiltAndroidApp
 
 /**
@@ -8,4 +9,9 @@ import dagger.hilt.android.HiltAndroidApp
  * Menginisialisasi Dagger-Hilt container untuk manajemen dependensi Room & DataStore.
  */
 @HiltAndroidApp
-class AraMoneyApp : Application()
+class AraMoneyApp : Application() {
+    override fun onCreate() {
+        super.onCreate()
+        DailyExpenseWidgetUpdater.updateAllWidgets(this)
+    }
+}

@@ -1,5 +1,6 @@
 package com.aramoney.app
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -7,6 +8,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aramoney.app.domain.model.ThemeMode
@@ -19,12 +21,19 @@ import dagger.hilt.android.AndroidEntryPoint
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
 
+    companion object {
+        const val EXTRA_OPEN_ADD_TRANSACTION = "com.aramoney.app.EXTRA_OPEN_ADD_TRANSACTION"
+    }
+
     private val viewModel: MainViewModel by viewModels()
+    private val shouldOpenAddTransaction = mutableStateOf(false)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         val splashScreen = installSplashScreen()
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+
+        checkIntent(intent)
 
         // Tahan splash screen bawaan Android sampai preferensi pengguna (DataStore) selesai dibaca
         splashScreen.setKeepOnScreenCondition {
@@ -49,11 +58,25 @@ class MainActivity : ComponentActivity() {
 
                     AraMoneyTheme(darkTheme = isDarkTheme) {
                         AraNavGraph(
-                            isOnboarded = userPreferences.isOnboarded
+                            isOnboarded = userPreferences.isOnboarded,
+                            initialOpenAddSheet = shouldOpenAddTransaction.value,
+                            onAddSheetConsumed = { shouldOpenAddTransaction.value = false }
                         )
                     }
                 }
             }
+        }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        checkIntent(intent)
+    }
+
+    private fun checkIntent(intent: Intent?) {
+        if (intent?.getBooleanExtra(EXTRA_OPEN_ADD_TRANSACTION, false) == true) {
+            shouldOpenAddTransaction.value = true
         }
     }
 }
