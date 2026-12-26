@@ -6,6 +6,7 @@ import com.aramoney.app.data.local.AraDatabase
 import com.aramoney.app.data.local.entity.CategoryEntity
 import com.aramoney.app.data.local.entity.SplitBillDebtEntity
 import com.aramoney.app.data.local.entity.TransactionEntity
+import com.aramoney.app.widget.DailyExpenseWidgetUpdater
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
@@ -210,6 +211,9 @@ class JsonBackupManager @Inject constructor(
             if (debtsList.isNotEmpty()) {
                 database.splitBillDao().insertDebts(debtsList)
             }
+
+            // Data transaksi berubah langsung lewat DAO, jadi widget perlu diperbarui manual
+            DailyExpenseWidgetUpdater.updateAllWidgets(context)
         }
     }
 

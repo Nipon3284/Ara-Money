@@ -76,6 +76,8 @@ class MainActivity : ComponentActivity() {
 
     private fun checkIntent(intent: Intent?) {
         if (intent?.getBooleanExtra(EXTRA_OPEN_ADD_TRANSACTION, false) == true) {
+            // Hapus extra agar sheet tidak terbuka ulang saat activity dibuat ulang oleh sistem
+            intent.removeExtra(EXTRA_OPEN_ADD_TRANSACTION)
             shouldOpenAddTransaction.value = true
         }
     }

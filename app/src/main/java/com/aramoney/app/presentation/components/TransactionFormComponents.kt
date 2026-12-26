@@ -69,7 +69,6 @@ import com.aramoney.app.presentation.theme.AraTheme
 import com.aramoney.app.presentation.theme.IncomeGreen
 import com.aramoney.app.presentation.theme.PrimarySakuraPink
 import com.aramoney.app.presentation.theme.isAppInDarkTheme
-import com.aramoney.app.presentation.theme.softShadow
 import com.aramoney.app.util.AmountInput
 import com.aramoney.app.util.CurrencyFormatter
 
@@ -99,56 +98,6 @@ fun TransactionKindToggle(
         selectedColor = { if (it == TransactionKind.INCOME) (if (isDark) Color(0xFF388E3C) else IncomeGreen) else Color.Unspecified },
         modifier = modifier
     )
-}
-
-/** Tampilan nominal besar + pesan validasi inline. */
-@Composable
-fun AmountDisplay(
-    rawAmount: String,
-    kind: TransactionKind,
-    modifier: Modifier = Modifier
-) {
-    val amount = AmountInput.toAmount(rawAmount)
-    val error = AmountInput.validationMessage(rawAmount)
-    Surface(
-        modifier = modifier
-            .fillMaxWidth()
-            .softShadow(elevation = 3.dp, shape = AraShape.card),
-        shape = AraShape.card,
-        color = AraTheme.colors.surfaceCard,
-        border = BorderStroke(1.dp, if (error != null) AraTheme.colors.danger else AraTheme.colors.border)
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(vertical = 16.dp, horizontal = 20.dp)
-                .semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite },
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Text(
-                text = "Nominal ${kind.label.lowercase()}",
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-            Text(
-                text = CurrencyFormatter.formatRupiah(amount),
-                style = MaterialTheme.typography.displayMedium,
-                fontWeight = FontWeight.Bold,
-                color = if (kind == TransactionKind.EXPENSE) AraTheme.colors.expense else AraTheme.colors.income,
-                textAlign = TextAlign.Center,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-            if (error != null) {
-                Text(
-                    text = error,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = AraTheme.colors.danger,
-                    textAlign = TextAlign.Center
-                )
-            }
-        }
-    }
 }
 
 /**
@@ -248,39 +197,6 @@ fun QuickAmountChips(
                         modifier = Modifier.padding(vertical = 10.dp)
                     )
                 }
-            }
-        }
-    }
-}
-
-/** Grid pilihan kategori berbentuk bubble (radio group). */
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-fun CategoryBubblePicker(
-    categories: List<CategoryEntity>,
-    selectedId: Long?,
-    onSelected: (Long) -> Unit,
-    modifier: Modifier = Modifier
-) {
-    val haptic = LocalHapticFeedback.current
-    Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        AraSectionTitle(text = "Kategori")
-        FlowRow(
-            modifier = Modifier
-                .fillMaxWidth()
-                .selectableGroup(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            categories.forEach { category ->
-                CategoryBubble(
-                    category = category,
-                    isSelected = category.id == selectedId,
-                    onClick = {
-                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                        onSelected(category.id)
-                    }
-                )
             }
         }
     }

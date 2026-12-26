@@ -51,11 +51,12 @@ fun AraNavGraph(
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = navBackStackEntry?.destination?.route
 
-    // State untuk menampilkan lembar catat transaksi (ModalBottomSheet overlay)
-    var isAddSheetOpen by remember { mutableStateOf(initialOpenAddSheet) }
+    // State untuk menampilkan lembar catat transaksi (ModalBottomSheet overlay).
+    // Jangan pernah dibuka di atas layar onboarding; tunggu sampai onboarding selesai.
+    var isAddSheetOpen by remember { mutableStateOf(initialOpenAddSheet && isOnboarded) }
 
-    LaunchedEffect(initialOpenAddSheet) {
-        if (initialOpenAddSheet) {
+    LaunchedEffect(initialOpenAddSheet, isOnboarded) {
+        if (initialOpenAddSheet && isOnboarded) {
             isAddSheetOpen = true
             onAddSheetConsumed()
         }
@@ -182,7 +183,7 @@ fun AraNavGraph(
                 }
 
                 // Modal Bottom Sheet Overlay untuk Tambah Transaksi Cepat
-                if (isAddSheetOpen) {
+                if (isAddSheetOpen && isOnboarded) {
                     AddTransactionSheet(
                         onDismissRequest = { isAddSheetOpen = false },
                         onSaved = { message -> snackbarController.show(message) }
