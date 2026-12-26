@@ -2,6 +2,8 @@
 *.apk
 *.aar
 *.aab
+# File instalasi yang sengaja dibagikan di repositori
+!AraMoney-v1.0.0-hansara.apk
 
 # Files for the ART/Dalvik VM
 *.dex
