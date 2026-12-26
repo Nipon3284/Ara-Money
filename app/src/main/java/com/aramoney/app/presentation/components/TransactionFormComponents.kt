@@ -12,21 +12,37 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Backspace
+import androidx.compose.material.icons.rounded.ChevronRight
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -45,6 +61,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import com.aramoney.app.data.local.entity.CategoryEntity
 import com.aramoney.app.presentation.theme.AraShape
 import com.aramoney.app.presentation.theme.AraTheme
@@ -133,6 +151,61 @@ fun AmountDisplay(
     }
 }
 
+/**
+ * Bar nominal ringkas yang dipasang tetap di atas numpad.
+ * Menjamin angka yang sedang diketik selalu terlihat tanpa perlu scroll.
+ */
+@Composable
+fun CompactAmountDisplay(
+    rawAmount: String,
+    kind: TransactionKind,
+    modifier: Modifier = Modifier
+) {
+    val amount = AmountInput.toAmount(rawAmount)
+    val error = AmountInput.validationMessage(rawAmount)
+    Surface(
+        modifier = modifier.fillMaxWidth(),
+        shape = AraShape.button,
+        color = AraTheme.colors.surfaceCard,
+        border = BorderStroke(1.dp, if (error != null) AraTheme.colors.danger else AraTheme.colors.border)
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 10.dp)
+                .semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite },
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = "Nominal ${kind.label.lowercase()}",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1
+                )
+                if (error != null) {
+                    Text(
+                        text = error,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = AraTheme.colors.danger,
+                        maxLines = 2
+                    )
+                }
+            }
+            Text(
+                text = CurrencyFormatter.formatRupiah(amount),
+                style = MaterialTheme.typography.headlineMedium,
+                fontWeight = FontWeight.Bold,
+                color = if (kind == TransactionKind.EXPENSE) AraTheme.colors.expense else AraTheme.colors.income,
+                textAlign = TextAlign.End,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+    }
+}
+
 /** Chip nominal cepat (+10rb, +20rb, +50rb, +100rb). */
 @Composable
 fun QuickAmountChips(
@@ -213,6 +286,203 @@ fun CategoryBubblePicker(
     }
 }
 
+/**
+ * Pemilih kategori hemat tinggi: satu baris chip yang bisa digeser horizontal,
+ * plus tombol "Semua (N)" untuk membuka dialog pencarian seluruh kategori.
+ * Tinggi tetap konstan berapa pun banyak kategorinya.
+ */
+@Composable
+fun CategoryChipRowPicker(
+    categories: List<CategoryEntity>,
+    selectedId: Long?,
+    onSelected: (Long) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    var showAll by remember { mutableStateOf(false) }
+    val listState = rememberLazyListState()
+
+    // Pastikan kategori terpilih selalu terlihat (mis. setelah dipilih dari dialog "Semua")
+    LaunchedEffect(selectedId, categories) {
+        val index = categories.indexOfFirst { it.id == selectedId }
+        if (index >= 0) {
+            val info = listState.layoutInfo
+            val item = info.visibleItemsInfo.firstOrNull { it.index == index }
+            val fullyVisible = item != null &&
+                item.offset >= info.viewportStartOffset &&
+                item.offset + item.size <= info.viewportEndOffset
+            if (!fullyVisible) {
+                listState.animateScrollToItem(index)
+            }
+        }
+    }
+
+    Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            AraSectionTitle(text = "Kategori", modifier = Modifier.weight(1f))
+            if (categories.isNotEmpty()) {
+                TextButton(
+                    onClick = { showAll = true },
+                    contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp),
+                    modifier = Modifier.heightIn(min = 40.dp)
+                ) {
+                    Text(
+                        text = "Semua (${categories.size})",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = AraTheme.colors.accent
+                    )
+                    Icon(
+                        imageVector = Icons.Rounded.ChevronRight,
+                        contentDescription = null,
+                        tint = AraTheme.colors.accent,
+                        modifier = Modifier.size(18.dp)
+                    )
+                }
+            }
+        }
+        if (categories.isEmpty()) {
+            Text(
+                text = "Belum ada kategori untuk jenis ini",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        } else {
+            LazyRow(
+                state = listState,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .selectableGroup(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                items(categories, key = { it.id }) { category ->
+                    CategoryBubble(
+                        category = category,
+                        isSelected = category.id == selectedId,
+                        onClick = { onSelected(category.id) }
+                    )
+                }
+            }
+        }
+    }
+
+    if (showAll) {
+        CategoryPickerDialog(
+            categories = categories,
+            selectedId = selectedId,
+            onSelected = { id ->
+                onSelected(id)
+                showAll = false
+            },
+            onDismiss = { showAll = false }
+        )
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun CategoryPickerDialog(
+    categories: List<CategoryEntity>,
+    selectedId: Long?,
+    onSelected: (Long) -> Unit,
+    onDismiss: () -> Unit
+) {
+    var query by remember { mutableStateOf("") }
+    val filtered = remember(categories, query) {
+        val keyword = query.trim()
+        if (keyword.isEmpty()) categories
+        else categories.filter { it.name.contains(keyword, ignoreCase = true) }
+    }
+
+    Dialog(
+        onDismissRequest = onDismiss,
+        properties = DialogProperties(usePlatformDefaultWidth = false)
+    ) {
+        Surface(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 24.dp)
+                .heightIn(max = 560.dp),
+            shape = AraShape.dialog,
+            color = AraTheme.colors.surfaceElevated,
+            tonalElevation = 2.dp
+        ) {
+            Column(
+                modifier = Modifier.padding(horizontal = 20.dp, vertical = 16.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = "Semua Kategori",
+                        style = MaterialTheme.typography.titleLarge,
+                        color = AraTheme.colors.textStrong,
+                        modifier = Modifier.weight(1f)
+                    )
+                    IconButton(onClick = onDismiss) {
+                        Icon(
+                            imageVector = Icons.Rounded.Close,
+                            contentDescription = "Tutup",
+                            tint = AraTheme.colors.textStrong
+                        )
+                    }
+                }
+                OutlinedTextField(
+                    value = query,
+                    onValueChange = { query = it },
+                    modifier = Modifier.fillMaxWidth(),
+                    placeholder = { Text("Cari kategori") },
+                    leadingIcon = {
+                        Icon(
+                            imageVector = Icons.Rounded.Search,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    },
+                    singleLine = true,
+                    shape = AraShape.button,
+                    colors = araTextFieldColors()
+                )
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(1f, fill = false)
+                        .verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    if (filtered.isEmpty()) {
+                        Text(
+                            text = "Kategori tidak ditemukan",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(vertical = 16.dp)
+                        )
+                    } else {
+                        FlowRow(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .selectableGroup(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            filtered.forEach { category ->
+                                CategoryBubble(
+                                    category = category,
+                                    isSelected = category.id == selectedId,
+                                    onClick = { onSelected(category.id) }
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
 @Composable
 private fun CategoryBubble(
     category: CategoryEntity,
@@ -234,7 +504,7 @@ private fun CategoryBubble(
     Surface(
         modifier = Modifier
             .scale(scaleAnim)
-            .heightIn(min = 44.dp)
+            .heightIn(min = 48.dp)
             .clip(AraShape.chip)
             .selectable(selected = isSelected, role = Role.RadioButton, onClick = onClick),
         shape = AraShape.chip,
@@ -284,19 +554,19 @@ fun AraNumpad(
 
     Column(
         modifier = modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
+        verticalArrangement = Arrangement.spacedBy(7.dp)
     ) {
         rows.forEach { row ->
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(10.dp)
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 row.forEach { key ->
                     val isDel = key == "DEL"
                     Surface(
                         modifier = Modifier
                             .weight(1f)
-                            .heightIn(min = 52.dp)
+                            .heightIn(min = 48.dp)
                             .clip(AraShape.button)
                             .then(
                                 if (isDel) {
@@ -330,7 +600,7 @@ fun AraNumpad(
                         color = AraTheme.colors.surfaceCard
                     ) {
                         Box(
-                            modifier = Modifier.padding(vertical = 12.dp),
+                            modifier = Modifier.padding(vertical = 9.dp),
                             contentAlignment = Alignment.Center
                         ) {
                             if (isDel) {
