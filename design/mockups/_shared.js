@@ -1,4 +1,4 @@
-/* Ara Money Desain mockups — kendali pratinjau (hanya artefak desain) */
+/* Ara Money — mockup desain, kendali pratinjau (hanya artefak desain) */
 (function () {
   var frames = function () { return Array.prototype.slice.call(document.querySelectorAll(".frame")); };
 

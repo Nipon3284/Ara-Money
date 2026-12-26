@@ -67,7 +67,7 @@
                                                           { "path": "design-systems/ara-money/rules/a11y.md", "label": "a11y.md" },
                                                           { "path": "design-systems/ara-money/rules/tokens.md", "label": "tokens.md" },
                                                           { "path": "design-systems/ara-money/decisions.md", "label": "decisions.md" },
-                                                          { "path": "design-systems/ara-money/GUIDELINES.md", "label": "GUIDELINES.md" },
+                                                          { "path": "design-systems/ara-money/GUIDELINES.md", "label": "Panduan Desain" },
                                                           { "path": "design-systems/ara-money/tokens/colors_and_type.css", "label": "colors_and_type.css" }
                                                       ]
                                         }

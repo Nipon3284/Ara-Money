@@ -51,3 +51,6 @@ Thumbs.db
 node_modules/
 error.txt
 output.txt
+
+# Toolchain lokal (tidak untuk repositori)
+.vscode/

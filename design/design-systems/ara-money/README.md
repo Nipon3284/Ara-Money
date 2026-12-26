@@ -30,7 +30,7 @@ di kode. Komponen yang **belum ada** ditandai eksplisit sebagai **RENCANA**.
 
 ```
 design-systems/ara-money/
-├── GUIDELINES.md                  aturan pakai singkat (marker folder)
+├── GUIDELINES.md             aturan pakai singkat (marker folder)
 ├── README.md                 berkas ini
 ├── decisions.md              keputusan terkunci + batas scope
 ├── tokens/

@@ -1,12 +1,10 @@
----
-name: ara-money
-description: Design system produk Ara Money (aplikasi Android Kotlin + Jetpack Compose untuk pengelolaan uang saku mahasiswi). Pakai saat membuat atau meninjau mockup, komponen Compose, wireframe, atau spesifikasi visual agar konsisten dengan tema "Sakura Refine" yang sudah ada di kode.
----
-
 # Ara Money — Design System (Sakura Refine)
 
+Panduan desain untuk aplikasi Android Kotlin + Jetpack Compose Ara Money agar mockup,
+komponen Compose, wireframe, dan spesifikasi visual konsisten dengan tema "Sakura Refine".
+
 ## Menerapkan aturan ini kapan pun
-Anda membuat/mengubah mockup Desain, wireframe, spesifikasi komponen Compose,
+Saat membuat/mengubah mockup, wireframe, spesifikasi komponen Compose,
 atau meninjau UI Ara Money. Acuan wajib: token di `tokens/colors_and_type.css`
 dan inventaris di `components.md`.
 

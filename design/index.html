@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Desain Viewer</title>
+  <title>Ara Money — Design Preview</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -216,7 +216,7 @@
 <body>
   <div class="layout">
     <nav class="sidebar">
-      <div class="sidebar-header">Desain</div>
+      <div class="sidebar-header">Design Ara Money</div>
       <div class="sidebar-content" id="sidebar-content">
         <div class="sidebar-empty">Loading…</div>
       </div>
@@ -269,7 +269,7 @@
     function renderSidebar(manifest) {
       const sections = manifest.sections || [];
       if (sections.length === 0 || sections.every(s => (s.groups || []).length === 0)) {
-        sidebar.innerHTML = '<div class="sidebar-empty">No mockups yet.<br>Run the <code>design</code> skill to create one.</div>';
+        sidebar.innerHTML = '<div class="sidebar-empty">No mockups yet.</div>';
         return;
       }
 
@@ -314,8 +314,8 @@
         const manifest = await res.json();
         renderSidebar(manifest);
       } catch (err) {
-        console.warn('[Desain viewer] Failed to load manifest:', err);
-        sidebar.innerHTML = '<div class="sidebar-empty">No mockups yet.<br>Run the <code>design</code> skill to create one.</div>';
+        console.warn('[Design preview] Failed to load manifest:', err);
+        sidebar.innerHTML = '<div class="sidebar-empty">No mockups yet.</div>';
       }
     }
 
