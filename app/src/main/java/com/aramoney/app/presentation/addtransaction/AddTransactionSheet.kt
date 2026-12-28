@@ -287,6 +287,15 @@ fun AddTransactionSheet(
                 Spacer(modifier = Modifier.height(2.dp))
             }
 
+            // Banner error simpan tetap tampil walau keyboard catatan sedang terbuka
+            if (uiState.errorMessage != null) {
+                AraInlineBanner(
+                    text = uiState.errorMessage!!,
+                    isError = true,
+                    modifier = Modifier.padding(top = 8.dp)
+                )
+            }
+
             // 4. Input dock tetap: nominal selalu terlihat tepat di atas numpad
             //    Disembunyikan sementara saat keyboard sistem (catatan) terbuka.
             AnimatedVisibility(visible = !isImeVisible) {
@@ -296,10 +305,6 @@ fun AddTransactionSheet(
                         .padding(top = 10.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    if (uiState.errorMessage != null) {
-                        AraInlineBanner(text = uiState.errorMessage!!, isError = true)
-                    }
-
                     CompactAmountDisplay(
                         rawAmount = uiState.rawAmountString,
                         kind = TransactionKind.from(uiState.type)

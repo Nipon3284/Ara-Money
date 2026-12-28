@@ -16,6 +16,8 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.ZoneId
@@ -47,6 +49,8 @@ object DailyExpenseWidgetUpdater {
 
     private const val TAG = "AraMoneyWidget"
     private val scope = CoroutineScope(Dispatchers.IO)
+    // Serialisasi update agar data lama tidak menimpa data terbaru saat mutasi beruntun
+    private val updateMutex = Mutex()
 
     fun updateAllWidgets(context: Context, targetWidgetIds: IntArray? = null) {
         val appContext = context.applicationContext
@@ -61,6 +65,7 @@ object DailyExpenseWidgetUpdater {
         if (appWidgetIds == null || appWidgetIds.isEmpty()) return
 
         scope.launch {
+            updateMutex.withLock {
             try {
                 val today = LocalDate.now()
                 val zone = ZoneId.systemDefault()
@@ -95,7 +100,9 @@ object DailyExpenseWidgetUpdater {
 
                 // Intent untuk aksi "+ Tambah" langsung membuka lembar pencatatan transaksi
                 val addIntent = Intent(appContext, MainActivity::class.java).apply {
-                    flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+                    flags = Intent.FLAG_ACTIVITY_NEW_TASK or
+                        Intent.FLAG_ACTIVITY_CLEAR_TOP or
+                        Intent.FLAG_ACTIVITY_SINGLE_TOP
                     putExtra(MainActivity.EXTRA_OPEN_ADD_TRANSACTION, true)
                 }
                 val pendingAddIntent = PendingIntent.getActivity(
@@ -107,7 +114,9 @@ object DailyExpenseWidgetUpdater {
 
                 // Intent ketika background widget disentuh untuk membuka aplikasi utama
                 val openAppIntent = Intent(appContext, MainActivity::class.java).apply {
-                    flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+                    flags = Intent.FLAG_ACTIVITY_NEW_TASK or
+                        Intent.FLAG_ACTIVITY_CLEAR_TOP or
+                        Intent.FLAG_ACTIVITY_SINGLE_TOP
                 }
                 val pendingOpenAppIntent = PendingIntent.getActivity(
                     appContext,
@@ -129,6 +138,7 @@ object DailyExpenseWidgetUpdater {
                 }
             } catch (e: Exception) {
                 Log.e(TAG, "Gagal memperbarui widget: ${e.message}", e)
+            }
             }
         }
     }

@@ -242,7 +242,7 @@ fun CategoryChipRowPicker(
                 TextButton(
                     onClick = { showAll = true },
                     contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp),
-                    modifier = Modifier.heightIn(min = 40.dp)
+                    modifier = Modifier.heightIn(min = 48.dp)
                 ) {
                     Text(
                         text = "Semua (${categories.size})",
@@ -416,13 +416,17 @@ private fun CategoryBubble(
     )
     val iconTint = runCatching { Color(android.graphics.Color.parseColor(category.tintColorHex)) }
         .getOrDefault(PrimarySakuraPink)
+    val haptic = LocalHapticFeedback.current
 
     Surface(
         modifier = Modifier
             .scale(scaleAnim)
             .heightIn(min = 48.dp)
             .clip(AraShape.chip)
-            .selectable(selected = isSelected, role = Role.RadioButton, onClick = onClick),
+            .selectable(selected = isSelected, role = Role.RadioButton, onClick = {
+                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                onClick()
+            }),
         shape = AraShape.chip,
         color = if (isSelected) AraTheme.colors.selectedContainer else AraTheme.colors.surfaceCard,
         border = BorderStroke(1.5.dp, borderColor)
